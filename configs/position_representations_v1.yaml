@@ -1,0 +1,14 @@
+stage: M3
+palm_epsilon: 0.0001
+shoulder_epsilon: 0.0001
+grid:
+  x_range: [-2.0, 2.0]
+  y_range: [-2.5, 2.5]
+  max_training_outside_fraction: 0.02
+representations:
+  e0: {name: e0_hand_image_xyz}
+  e1: {name: e1_hand_shape}
+  e2: {name: e2_shape_image_pos}
+  e3: {name: e3_shape_body_pos}
+  e4_g4: {name: e4_shape_grid_pos, bins: 4}
+  e4_g8: {name: e4_shape_grid_pos, bins: 8}

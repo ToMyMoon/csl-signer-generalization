@@ -1,0 +1,4 @@
+# Optional CPU-only dependency for the Stage 0 recurrent sanity check.
+# Install the existing requirements.txt first. No CUDA or vision/audio extras.
+--index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1

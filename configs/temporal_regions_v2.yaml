@@ -1,0 +1,15 @@
+source: outputs/m6_final_20261203/v2_development_index.json
+controls: outputs/location_controls_v2
+output: outputs/temporal_regions_study_v2
+seeds: [0, 1, 2]
+folds: [1, 2, 3, 4]
+models: [e6, e7, e8]
+windows: [full, center, height]
+mechanism: stop
+epoch: 50
+workers: 8
+sanity_steps: 25
+gradient_epochs: [0, 10, 25, 50]
+trajectory_seeds: [0]
+norm_floor: 1.0e-10
+center_rounding: floor

@@ -1,0 +1,1394 @@
+stage: M6
+frozen_at: '2026-12-03T13:55:44+08:00'
+epoch: 50
+main_metric: test Top-1
+methods:
+  e0: outputs/m6_final_20261203/configs/v2/e0_s0_fixed.yaml
+  e1: outputs/m6_final_20261203/configs/v2/e1_s0_fixed.yaml
+  e3: outputs/m6_final_20261203/configs/v2/e3_s0_fixed.yaml
+  e4_g4: outputs/m6_final_20261203/configs/v2/e4_g4_s0_fixed.yaml
+  e5: outputs/m6_final_20261203/configs/v2/e5_s0_fixed.yaml
+  e6: outputs/m6_final_20261203/configs/v2/e6_s0_fixed.yaml
+  e7: outputs/m6_final_20261203/configs/v2/e7_s0_fixed.yaml
+  e8: outputs/m6_final_20261203/configs/v2/e8_s0_fixed.yaml
+seeds:
+- 0
+- 1
+- 2
+contrasts:
+- - e1
+  - e0
+- - e3
+  - e1
+- - e4_g4
+  - e3
+- - e5
+  - e4_g4
+- - e6
+  - e5
+- - e7
+  - e6
+- - e8
+  - e7
+- - e8
+  - e4_g4
+bootstrap:
+  draws: 10000
+  seed: 20261203
+  unit: sequence_across_paired_seeds
+missing_both_hands_edges:
+- 0.1
+- 0.3
+output_dir: outputs/m6_final_20261203
+definition_sha256:
+  configs/backbone_v1.yaml: 9a98d4e77c11e497a562bfe3079e3733c210894c5a13faf9fc5eda04f11b27d6
+  configs/gruber_regions_v1.yaml: 38b77e1032212cfcea4d433617789b74f16ea367b3bdd5a5829c18e7cafce157
+  configs/learnable_regions_v1.yaml: bf9aa33647ddceb1199d3b3bdb507f628f20b4d3894b891d9858ba8f96854e23
+  configs/position_representations_v1.yaml: 767fb66a20bd651d8d4d80e737f0cffa90d47907148da33d3866d0fdc573e7a0
+code_sha256:
+  scripts/run_final_evaluation.py: c16fddd84586249d99e9f67f3d787426c82e1a2f1b3e1b74202c7cefa266f882
+  scripts/analyze_final_evaluation.py: 3660ad72c7f2e971a794678c6a78aecab55760011e230366b1a340d54c5df91a
+  scripts/audit_position_range.py: 40b2b751903c7b2da985461bfcb96632dc2cb4aa7afa72074585e8c85d811c87
+  scripts/audit_region_coverage.py: d3da02c76416827e35fdbb0206aeb1ae477577aab2b828caf36d948ff38eb771
+  scripts/evaluate.py: 5f6617b9c1948d90944bee4cdce941d6d3410654bc44ebaebbd0a36f66858532
+  scripts/final_development_analysis.py: 7b62268ce36db28cac2067c6a30953a6b61f2796ec280fd0053a1451f8702b60
+  scripts/plot_learnable_regions.py: 2133a2b82d983ac8a020cf607f3028f68ebfe33d183b7499e58514bde1aba985
+  scripts/run_learnable_region_experiments.py: 4bbb1e298f740e11bd0c36bd6df228fc059e231fcc68ec467c67d497a6c281fa
+  scripts/run_position_experiments.py: ba6b7ee6af097b93ab74d6f2ec869611cb7633b2ce3438a50e9bf1ca3cbee9cc
+  scripts/summarize_baseline.py: c9de5281f8a01e8739c7dda54a158d310534d72b52471441f52a5279a6bec30a
+  src/datasets/landmark_sequences.py: cfd9743b1c2f535aa0aefc40cca5e88b94fd027cf6f94c87e786e011fc18eb11
+  src/datasets/protocol_sequences.py: 27a52c9abd0ef5912b2e3eabb7ee8b9021ce329648289ed7b6b77b1d84034b3b
+  src/datasets/region_face_anchors.py: 611fc996d5fa673f2964ea57e052cc4e5bdbc12c5f9e28c828ab7dd3d1eb6b17
+  src/features/gruber_regions.py: 47cb6a3059569546a3efe00732285b742fbfab7457f03fc054e588fec6d45731
+  src/features/landmark_augmentation.py: d376585b22dc877adebfa6b1c0b4138be87d62fa3642e3c3f01aa8b3030e3bf2
+  src/features/learnable_regions.py: dc65578698d1f0b5b0cd7c2e9df1232ab8d0f223d96c5a3b5b9bc50c57a81ced
+  src/features/representations.py: 5166690c9eff04f4c97d35f483656f406dc6467700f4be43163f5824aac17ff0
+  src/models/sequence_gru.py: 74e2ad94904b58b803f37cc8145082fd8e69c31ba0c35f70f0473c326fd31ff2
+  src/training/baseline.py: d0281aa06d838d5c3a9ccd0667d378ce9e7dfe48417d3194aab51c1ce582b438
+  src/training/final_protocol.py: 756ac0ae9278febce60434ba992d2a9596cd8d6ecdd258046ddeb0dcc14c00c1
+  src/training/legacy_provenance.py: d9d19d40d9a858dff7aa04857e71a478ad185c3ce7186133a99f28c195a9f459
+  src/training/sanity.py: ba9c1d90f5d4933e146d71b149dbb09744137aac9a75b3bf77f4c6eaf4103480
+dataset_sha256:
+  data/processed/protocol_v1_face_landmarks_20261203/face_xy.npz: aea3ef1d351bae2b27fecb267e588b6804385d47a17435be67c3c50abc1fa0b4
+  data/processed/protocol_v1_face_landmarks_20261203/metadata.json: 2e35f64c2e0fe63daabb464812231545a242e350e34dc95e967b7a594d56b94d
+  data/processed/protocol_v1_features_20261130/assigned_hands.npz: e84fecbbc9f2406f60effdb52cdb1864b970c7a9871a84246dd3a4e7128654bf
+  data/processed/protocol_v1_features_20261130/extraction_runtime.json: d5d81735a915db5b414fd1ae6771e289ab19e5942c7854677572519a9df83160
+  data/processed/protocol_v1_features_20261130/landmarks.npz: abde0b4586733b5195990570b80be2705cceee342c0b57654980a3c7641894a8
+  data/processed/protocol_v1_features_20261130/records.json: 9fe2ee5fa1ff5db2739c23f200e660a2d7060a6db51c9a934e37824652a11b47
+  data/processed/protocol_v1_features_20261130/sequence_summary.json: 7aec8582d916de55d9d478718e167619da71894d5af9b717f5fabd5ac01da280
+  data/processed/protocol_v1_features_20261130/summary.json: cac3bce685c4add354de03e58072f9a2a36e5b170d6cb0b670830673645e44a0
+  configs/protocol_v1.yaml: 4232abcee2422356ef778f1547602c8a193f7bbd1e1f1d8488176f473ba45fe7
+  data/processed/protocol_v1_frames_20261130/frames.json: ead82c5843584680ac106a6c8a007f6d6a46c87e12b4195e459323ec6d7041bb
+  data/splits/protocol_v1/V1/cv_groups.csv: 243f83e8210ccfb7f6ea06104303370543f28d522f0b367aa833758a9db28b78
+  data/splits/protocol_v1/V1/test.csv: 37506a3c69a33093e0ee9c678f6677e799912c2aed5f6c347109daa40f863fed
+  data/splits/protocol_v1/V1/train.csv: 8775f4a8ef25985c182a7a429accdef031309562cf67856c594aca16566597a0
+  data/splits/protocol_v1/V1/val.csv: 6a67267aa966fe6068228e8f0b914f1d2f07b4604c16914f1319c575f0f2cd74
+  data/splits/protocol_v1/V1/vocabulary.csv: 4dfb672a558625f9a237a08e1701cd01646293fb982f50593613c829fc17f640
+  data/splits/protocol_v1/V2/cv_groups.csv: ee4625e7f57447403dfa6cbaee4a07c0d3eb4a9cb646d2edc3020a2bfa5e4806
+  data/splits/protocol_v1/V2/test.csv: 5396b204d6fc7e15cf28f01d477169768ead15d448e91bef510a6d98efd5cf8e
+  data/splits/protocol_v1/V2/train.csv: 273fc503d074707ff4fbcc068a70e3c1bc02b3cc6990448145b975dd3402407a
+  data/splits/protocol_v1/V2/val.csv: 6704a3406abfbff2d9846a9e6d39580e5e147455a43ca5d388a5ccef5cb74adb
+  data/splits/protocol_v1/V2/vocabulary.csv: b7c38811a8489911f399405e74f6b86250143672f26663f1a37fd111d7b83ce8
+  outputs/m4_regions_20261203/training_region_coverage.json: 1116d1146f123268a12fc7e92b648efbc9f9b689d299f16f7d851058354b034f
+v1_development_index:
+  outputs/m6_final_20261203/v1_development_index.json: 8861ebc8891561eb026149faa589e90c2beb887d72882a05f4e61354d3430a59
+runs:
+  e0_s0_fixed:
+    method: e0
+    seed: 0
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_0/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e0_s0_fixed.yaml
+    config_sha256: fb0f7efecc704a159014b072596740357e63a3eeb05f07184d830131789080df
+  e0_s0_f1:
+    method: e0
+    seed: 0
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_0/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e0_s0_f1.yaml
+    config_sha256: 92dabeff6eb6574fd794ce1bf51ebcf8a129f1de3bd40f77bbc26498797f8b5f
+  e0_s0_f2:
+    method: e0
+    seed: 0
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_0/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e0_s0_f2.yaml
+    config_sha256: e2916f70a4e991daf6562cfe91367edaeef81e0ec77d8cbeda09929d7676f8f7
+  e0_s0_f3:
+    method: e0
+    seed: 0
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_0/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e0_s0_f3.yaml
+    config_sha256: d2dbfc57db2699b1f33293a68ea2e2b04aa6261aaa3bba71690aa119bdfb63ca
+  e0_s0_f4:
+    method: e0
+    seed: 0
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_0/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e0_s0_f4.yaml
+    config_sha256: 878e0037cac19d44064053cd88fd980fe9f3ed5ea5560c45135f5bd6541f3de6
+  e0_s1_fixed:
+    method: e0
+    seed: 1
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_1/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e0_s1_fixed.yaml
+    config_sha256: b431c7c4b23540b28b2b322d970a38e56db1c7f4b71aafe373fd2426c0cf8ddf
+  e0_s1_f1:
+    method: e0
+    seed: 1
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_1/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e0_s1_f1.yaml
+    config_sha256: 6705578de8077279775dbbe8330bc4051335c543db777a1fe41968833b72b54c
+  e0_s1_f2:
+    method: e0
+    seed: 1
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_1/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e0_s1_f2.yaml
+    config_sha256: c8e6ec1d616f11520f8799989564521b207ddeed3f68a5ec36e88b8999dafe8d
+  e0_s1_f3:
+    method: e0
+    seed: 1
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_1/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e0_s1_f3.yaml
+    config_sha256: 5f685247fecd7708beeb5420a9ca6f74a20ad662fb934eb78a0e7a758b28ef07
+  e0_s1_f4:
+    method: e0
+    seed: 1
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_1/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e0_s1_f4.yaml
+    config_sha256: 34c6e0d42fd6885e240bdc685f1c47e395e2fb3a424ab997ed98c3f189089bfd
+  e0_s2_fixed:
+    method: e0
+    seed: 2
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_2/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e0_s2_fixed.yaml
+    config_sha256: fb4b2ca116ebe8560c689f07325b7250dc602974804729b194a61edd5c1dd0f8
+  e0_s2_f1:
+    method: e0
+    seed: 2
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_2/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e0_s2_f1.yaml
+    config_sha256: fc9edfec7bb9e1d56c9294f2f0d4513f11a369f6988d375dd39b684dba9936eb
+  e0_s2_f2:
+    method: e0
+    seed: 2
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_2/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e0_s2_f2.yaml
+    config_sha256: 6c160d3306fefb77e31ed95051edd5faab1a217de33ea340d258649c2328aada
+  e0_s2_f3:
+    method: e0
+    seed: 2
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_2/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e0_s2_f3.yaml
+    config_sha256: 844d5ee088e9da87ab4a45784e54ee4bb48085dbc17012637c5ddaab3bc8dac9
+  e0_s2_f4:
+    method: e0
+    seed: 2
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e0/seed_2/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e0_s2_f4.yaml
+    config_sha256: 6516f575447a8231458da88e7af6c9299388b4a24c0e46f8c55395da4a07e804
+  e1_s0_fixed:
+    method: e1
+    seed: 0
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_0/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e1_s0_fixed.yaml
+    config_sha256: 91abadf067e330d3810d63f97a34393a06e201664fc10ab367d5c41e8246a940
+  e1_s0_f1:
+    method: e1
+    seed: 0
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_0/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e1_s0_f1.yaml
+    config_sha256: f76815def4967317990d7d832a7889b4b2cc7b8f62db607c68176d4ae2db3ebd
+  e1_s0_f2:
+    method: e1
+    seed: 0
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_0/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e1_s0_f2.yaml
+    config_sha256: d2002cb86d17146dc8322d5477994918f9dc363d839740c6cd61bb728a3e8cea
+  e1_s0_f3:
+    method: e1
+    seed: 0
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_0/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e1_s0_f3.yaml
+    config_sha256: e477d0cd54db8d6e33ba91df239c6d97aa4c487d01355ccbb37c3a29701d4cd3
+  e1_s0_f4:
+    method: e1
+    seed: 0
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_0/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e1_s0_f4.yaml
+    config_sha256: d808489813cad888a9d18436aa4be0d3ed462d9c44ba30894a524fec932bc502
+  e1_s1_fixed:
+    method: e1
+    seed: 1
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_1/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e1_s1_fixed.yaml
+    config_sha256: f6829f2c523cdca58da32b6fa6f4e8a7f6ab9350348c518a76ad4cd61e3cb88b
+  e1_s1_f1:
+    method: e1
+    seed: 1
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_1/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e1_s1_f1.yaml
+    config_sha256: 9e5808a4e783043ee8a98fcd5c15a026b5228cb31f0f76c5f3c9233cfed5e2a9
+  e1_s1_f2:
+    method: e1
+    seed: 1
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_1/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e1_s1_f2.yaml
+    config_sha256: d0ef94b2e21ccdb86fd48a50d2d4bfb597e7f2f46914284d08c604ab9ce38c1b
+  e1_s1_f3:
+    method: e1
+    seed: 1
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_1/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e1_s1_f3.yaml
+    config_sha256: b64f868be6b39f93ab4d32f990bd655f335fc60a8a63a59d517b5f169c2b151b
+  e1_s1_f4:
+    method: e1
+    seed: 1
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_1/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e1_s1_f4.yaml
+    config_sha256: feed8ca9d8c41a0aaccfaaca499a36e7204b353f63aaf4919ad394dc29e5215c
+  e1_s2_fixed:
+    method: e1
+    seed: 2
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_2/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e1_s2_fixed.yaml
+    config_sha256: ca3bc866ca81135176c1cb3a26aa5873eefd3e31d9d2650e8f7beca0b4481ab8
+  e1_s2_f1:
+    method: e1
+    seed: 2
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_2/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e1_s2_f1.yaml
+    config_sha256: a40145a37577cd91dac4e352e69cc877c76613adaa421c8b6eeb1f6b3f3421d4
+  e1_s2_f2:
+    method: e1
+    seed: 2
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_2/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e1_s2_f2.yaml
+    config_sha256: 78f5224d551b6ca47d62dbda56c1c7c89a81598b9c06b33d4acb3c5c5f8bdf3f
+  e1_s2_f3:
+    method: e1
+    seed: 2
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_2/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e1_s2_f3.yaml
+    config_sha256: e0aeb80b60a6ba97b05bd4a72baaaa474af0e4657e28bf78ea1a6025adb8fae4
+  e1_s2_f4:
+    method: e1
+    seed: 2
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e1/seed_2/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e1_s2_f4.yaml
+    config_sha256: 94a07a200b91276dd0415e37f6d7ecbddc2fe9c43dc089ab31110d5bd90f50d3
+  e3_s0_fixed:
+    method: e3
+    seed: 0
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_0/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e3_s0_fixed.yaml
+    config_sha256: e50fd01780f8dedaa6045e32a888ac86ca87de26421ac55758e5d1d2181dba26
+  e3_s0_f1:
+    method: e3
+    seed: 0
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_0/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e3_s0_f1.yaml
+    config_sha256: 2b20eb5ed2b6f262b10ada3460a671295a3b53fd0419fb569f94c12400ace2eb
+  e3_s0_f2:
+    method: e3
+    seed: 0
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_0/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e3_s0_f2.yaml
+    config_sha256: d9bba0018701fc644c899272419adc9885224912e4093da7ef3ebb0ea26e3dc7
+  e3_s0_f3:
+    method: e3
+    seed: 0
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_0/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e3_s0_f3.yaml
+    config_sha256: 19e42195943e56306f0ced7682b4c0ff8203cbba9ebf33ce28a862186893cd19
+  e3_s0_f4:
+    method: e3
+    seed: 0
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_0/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e3_s0_f4.yaml
+    config_sha256: 4c5ac14ba06a0e58907cd558326fc47cd642f5f5379d7badd890b80f78086c91
+  e3_s1_fixed:
+    method: e3
+    seed: 1
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_1/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e3_s1_fixed.yaml
+    config_sha256: e44f890d18b7b71e4871386b0d87cc8bd4a180bb7a59389f4d42a02c92c44a6f
+  e3_s1_f1:
+    method: e3
+    seed: 1
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_1/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e3_s1_f1.yaml
+    config_sha256: f1828297192c05737e38a60f1ab7fee8509a987bf37c0743b04993e00e65745b
+  e3_s1_f2:
+    method: e3
+    seed: 1
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_1/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e3_s1_f2.yaml
+    config_sha256: 93f7899fe8b7c14ad4738b0891fad96e7f73f051cbd67f29b8390b9b87281097
+  e3_s1_f3:
+    method: e3
+    seed: 1
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_1/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e3_s1_f3.yaml
+    config_sha256: 1ffe8a06d1b29989599001f6da821c092fa20d151787b844f9cbcb7d8405ef3f
+  e3_s1_f4:
+    method: e3
+    seed: 1
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_1/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e3_s1_f4.yaml
+    config_sha256: d7fc7627dbdbbd7aeb8a9a24d6769582f9b5e50e1479720b3eaf1d4b60f11e0e
+  e3_s2_fixed:
+    method: e3
+    seed: 2
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_2/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e3_s2_fixed.yaml
+    config_sha256: 8388b1b4f63cd8eded0a103157244db6020418155ad8ac4f87c9d09511e8bb37
+  e3_s2_f1:
+    method: e3
+    seed: 2
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_2/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e3_s2_f1.yaml
+    config_sha256: 42f1a8ee40a8a1c419d3a7a6034aade7cec7037740eb0b1f12f6dbf12aed22ae
+  e3_s2_f2:
+    method: e3
+    seed: 2
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_2/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e3_s2_f2.yaml
+    config_sha256: 7d7754fa61e08aeb2974333bdb8e24c67dcc40a7cc62207db19f7a1fdef40827
+  e3_s2_f3:
+    method: e3
+    seed: 2
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_2/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e3_s2_f3.yaml
+    config_sha256: fd3637d2f75076b60398f73abda4f787024b5a4ce857cc128aef07a170f93b65
+  e3_s2_f4:
+    method: e3
+    seed: 2
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e3/seed_2/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e3_s2_f4.yaml
+    config_sha256: b679f5ab5e372bb26452b28e60eb0b303a400ef3f1b3512500161818cc413ad3
+  e4_g4_s0_fixed:
+    method: e4_g4
+    seed: 0
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_0/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s0_fixed.yaml
+    config_sha256: bcc1f4c97f77fcf8a541b2e1751b9c5d9b6beb034f0b6c4a472c5cb551b609a2
+  e4_g4_s0_f1:
+    method: e4_g4
+    seed: 0
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_0/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s0_f1.yaml
+    config_sha256: 72aafe9a183342424b1f467b6f8cbbd3a47b51d3baaf9fd632b9fb323590debb
+  e4_g4_s0_f2:
+    method: e4_g4
+    seed: 0
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_0/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s0_f2.yaml
+    config_sha256: f4967f8593a047c125d40ff0cb6096d6c582047173987bc478f0a6d6d798859b
+  e4_g4_s0_f3:
+    method: e4_g4
+    seed: 0
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_0/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s0_f3.yaml
+    config_sha256: 65cbf2f2370b0c12b6c1f51ef9233a6376877dd18390512cb7150edbc40508aa
+  e4_g4_s0_f4:
+    method: e4_g4
+    seed: 0
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_0/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s0_f4.yaml
+    config_sha256: a5bdfaf2b6918d7ccc42962624c0fc6d49e358bdf1a79570bb6ead5182f7a8cc
+  e4_g4_s1_fixed:
+    method: e4_g4
+    seed: 1
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_1/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s1_fixed.yaml
+    config_sha256: 476899e4c5792f63df7943c7dbbf1bcb0f499392c4c5fced4f4cfea162c16115
+  e4_g4_s1_f1:
+    method: e4_g4
+    seed: 1
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_1/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s1_f1.yaml
+    config_sha256: 864d4b2ab34e58d3a7338d176a861471cd0424e2410a58fbd959d994a7ef96f7
+  e4_g4_s1_f2:
+    method: e4_g4
+    seed: 1
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_1/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s1_f2.yaml
+    config_sha256: 0d87d5a00e15789145599c6607658ebc4b105f464d609e554fdcac7c2f4ce6da
+  e4_g4_s1_f3:
+    method: e4_g4
+    seed: 1
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_1/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s1_f3.yaml
+    config_sha256: 73c2654e7ffcb8ddc128eefc9100b1f1fac9f72e3023cee7dbbc8a8069d60ca1
+  e4_g4_s1_f4:
+    method: e4_g4
+    seed: 1
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_1/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s1_f4.yaml
+    config_sha256: 9d926185574e34a4a72335e78e19383654a2bfe0eda5cbb5b6eef478431e1b6f
+  e4_g4_s2_fixed:
+    method: e4_g4
+    seed: 2
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_2/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s2_fixed.yaml
+    config_sha256: 3d0a6676f2b93628d68c60a7ea26f5a3eea5608bd6858676acbf8d654a56d1d6
+  e4_g4_s2_f1:
+    method: e4_g4
+    seed: 2
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_2/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s2_f1.yaml
+    config_sha256: b9bef4540600c77b633cfec80da546a64d852633a6e4b32bc38424b6af1bdd68
+  e4_g4_s2_f2:
+    method: e4_g4
+    seed: 2
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_2/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s2_f2.yaml
+    config_sha256: fef193180f805ec462111107797ee1647f40a10332415f5b0287be1f99ab3293
+  e4_g4_s2_f3:
+    method: e4_g4
+    seed: 2
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_2/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s2_f3.yaml
+    config_sha256: 8280ead92e3868ff09c1e085530327d0ee10825c68607359e64c4d7fb43129e4
+  e4_g4_s2_f4:
+    method: e4_g4
+    seed: 2
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e4_g4/seed_2/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s2_f4.yaml
+    config_sha256: 66973aea645c770875181482b324e2b2cd56149ce3d495dc885041893fdab7ff
+  e5_s0_fixed:
+    method: e5
+    seed: 0
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_0/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e5_s0_fixed.yaml
+    config_sha256: d0b5aac6e49e27d5089be9c4fdcd7b42bf9b1a5ad8f89fe815b6de653555831a
+  e5_s0_f1:
+    method: e5
+    seed: 0
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_0/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e5_s0_f1.yaml
+    config_sha256: 5a060e3d1fa36fa1719b13fe506ee30a91035624c2b86584403b235a35ab2525
+  e5_s0_f2:
+    method: e5
+    seed: 0
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_0/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e5_s0_f2.yaml
+    config_sha256: 5a4d8ac87e52c0a7c465df8b32b78a736e90d63171d6a3b0b25a5734a77b738a
+  e5_s0_f3:
+    method: e5
+    seed: 0
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_0/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e5_s0_f3.yaml
+    config_sha256: 3bd934bde0120a996c74feaaa2071247b2e3e3a2d2e05ba4a04813466fadc1a1
+  e5_s0_f4:
+    method: e5
+    seed: 0
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_0/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e5_s0_f4.yaml
+    config_sha256: 8b6b048bdc4997987a9f6da23aeeb7a0e48289f1e3cca3afab1d7c2a0683d1bf
+  e5_s1_fixed:
+    method: e5
+    seed: 1
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_1/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e5_s1_fixed.yaml
+    config_sha256: 7339da9eeedd5d2f3f6780703c818917f394fdb3eeb27ecdfb2eb22df36217e7
+  e5_s1_f1:
+    method: e5
+    seed: 1
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_1/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e5_s1_f1.yaml
+    config_sha256: df456d65a947478af9b5a0f89d423b911a13180e51d0a2554707662a1bdaf6bb
+  e5_s1_f2:
+    method: e5
+    seed: 1
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_1/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e5_s1_f2.yaml
+    config_sha256: 81df95253743988411ff6118efddd9a3ad918a274c1536f8d6efa04729dd2ddf
+  e5_s1_f3:
+    method: e5
+    seed: 1
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_1/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e5_s1_f3.yaml
+    config_sha256: ad5738d8ca4845866f0c211a4abe8241897b7a4e46aabea069041d7e8ee1fddc
+  e5_s1_f4:
+    method: e5
+    seed: 1
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_1/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e5_s1_f4.yaml
+    config_sha256: e8e6639db392e2e95602b0097584cb306b28bd76bce5c4b082a6e8c7d62259dc
+  e5_s2_fixed:
+    method: e5
+    seed: 2
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_2/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e5_s2_fixed.yaml
+    config_sha256: aaa6b6bec8a415b71a884fa457167a09be9a9149fb01bb0cbcc0fb76b2d71e6e
+  e5_s2_f1:
+    method: e5
+    seed: 2
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_2/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e5_s2_f1.yaml
+    config_sha256: 000fb019b6ba1f4a8b0137fac5c444ce22c96989a9fea40197c001950bf0a6ca
+  e5_s2_f2:
+    method: e5
+    seed: 2
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_2/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e5_s2_f2.yaml
+    config_sha256: 7f14549a75475345c5888a57f395ba7b83ff175a88422346f55a6ff10a69124d
+  e5_s2_f3:
+    method: e5
+    seed: 2
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_2/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e5_s2_f3.yaml
+    config_sha256: 276b45897ffc4fa008cb646828d9349ab841d6f693025b6c192f70dd5c438af1
+  e5_s2_f4:
+    method: e5
+    seed: 2
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e5/seed_2/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e5_s2_f4.yaml
+    config_sha256: c04530bbf84ad33932550917b0c75d4d1471da94970a261962c70c6ca192f3b7
+  e6_s0_fixed:
+    method: e6
+    seed: 0
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_0/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e6_s0_fixed.yaml
+    config_sha256: 879728798d186fa54bdabb827a6bf36c9485c279eb1857336181cc8e026834c9
+  e6_s0_f1:
+    method: e6
+    seed: 0
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_0/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e6_s0_f1.yaml
+    config_sha256: af8d66c2a872dbd339452a469c50b9450d53fb4d6431e12df8000a9678279500
+  e6_s0_f2:
+    method: e6
+    seed: 0
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_0/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e6_s0_f2.yaml
+    config_sha256: f43cbb90de09d0bdf830a0edf39fc7ac9cbc13efcba4a6f3a610a6e40481a03d
+  e6_s0_f3:
+    method: e6
+    seed: 0
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_0/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e6_s0_f3.yaml
+    config_sha256: 8c67310363a1e3b9c35ec2d8ca515c8d9684831d6ef7ca8c8820107f13a3962e
+  e6_s0_f4:
+    method: e6
+    seed: 0
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_0/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e6_s0_f4.yaml
+    config_sha256: bb3e996a0cf4152d680817563de0a3af044050ac1c293ddc4e8beeb494e1b0be
+  e6_s1_fixed:
+    method: e6
+    seed: 1
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_1/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e6_s1_fixed.yaml
+    config_sha256: 2fa0aec1b7fe948a3a9c756e169b843d3e3e42260019f2fbb7d076d66b50cdfb
+  e6_s1_f1:
+    method: e6
+    seed: 1
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_1/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e6_s1_f1.yaml
+    config_sha256: 809e92e87e7ec73208c3867cedfcc28dfd09afb26dedf2d3151cb4d3b14b317e
+  e6_s1_f2:
+    method: e6
+    seed: 1
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_1/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e6_s1_f2.yaml
+    config_sha256: 5b066ca3a1e36d20a46a9a64a1a9c0334ed17ff88a9cf5439b2506c1b1e96350
+  e6_s1_f3:
+    method: e6
+    seed: 1
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_1/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e6_s1_f3.yaml
+    config_sha256: 6796afc8969228f6c1395d89fed83748a883cc184bad52cd11839ca9171514f6
+  e6_s1_f4:
+    method: e6
+    seed: 1
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_1/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e6_s1_f4.yaml
+    config_sha256: c2b08e5755de1246f60ce1a851a9e870a2daf5e3f9d60d6fa9e9936abcd76b99
+  e6_s2_fixed:
+    method: e6
+    seed: 2
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_2/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e6_s2_fixed.yaml
+    config_sha256: 091b49e1c6ca5098f59f72c34a0aa0a9d1cfa37dd5791c2a18361ff269bfb128
+  e6_s2_f1:
+    method: e6
+    seed: 2
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_2/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e6_s2_f1.yaml
+    config_sha256: 814ba61385ccc2481796936d3b52873ca10107639431072c479835c6df09b95e
+  e6_s2_f2:
+    method: e6
+    seed: 2
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_2/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e6_s2_f2.yaml
+    config_sha256: c5aee65c45804f89724452bee2d9064c7ef98e3f835b4debcee56ea14a74506d
+  e6_s2_f3:
+    method: e6
+    seed: 2
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_2/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e6_s2_f3.yaml
+    config_sha256: aee56906d4995d61d5ad39e0ec1dcebfd07a6606dec83baf713f5f0cdb42afee
+  e6_s2_f4:
+    method: e6
+    seed: 2
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e6/seed_2/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e6_s2_f4.yaml
+    config_sha256: 33240d60420b48c59213ad986debee531585d10fc461bcc9b668ff12a948506d
+  e7_s0_fixed:
+    method: e7
+    seed: 0
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_0/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e7_s0_fixed.yaml
+    config_sha256: 660594799ca80a7bed290137ba3670b6fe4b0e8bc1bdf65b56d27e5880a283d2
+  e7_s0_f1:
+    method: e7
+    seed: 0
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_0/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e7_s0_f1.yaml
+    config_sha256: ae8a578d1b23098449089f13506856fe0327eb29fdd39bc217a561f44ceb4889
+  e7_s0_f2:
+    method: e7
+    seed: 0
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_0/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e7_s0_f2.yaml
+    config_sha256: 800114350ddbc6188f863f836ca71973647689a6be515eb29734c8846df64c34
+  e7_s0_f3:
+    method: e7
+    seed: 0
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_0/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e7_s0_f3.yaml
+    config_sha256: 772c75ffb83ee5f9e031289c9407f514de5ee2e2cf8ae10ed43a0c9107a37eb3
+  e7_s0_f4:
+    method: e7
+    seed: 0
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_0/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e7_s0_f4.yaml
+    config_sha256: cbd7b3172e13f626b4f3a630ad5a5319ac8ff874f734fdacac846f71ee0e08fc
+  e7_s1_fixed:
+    method: e7
+    seed: 1
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_1/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e7_s1_fixed.yaml
+    config_sha256: c8c4a8a5a3aeb4be39c6e1342248df3f2e0506d435a62885d2e5f21f3eabdeb4
+  e7_s1_f1:
+    method: e7
+    seed: 1
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_1/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e7_s1_f1.yaml
+    config_sha256: c6ba2bd5116413e2a106ef32000652d51d2f16f4432b76f6811b3d5e1c6397e8
+  e7_s1_f2:
+    method: e7
+    seed: 1
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_1/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e7_s1_f2.yaml
+    config_sha256: 2b990340bb596c70f4f17646afa502a44a35f54cc8e2da72e3a9862337004456
+  e7_s1_f3:
+    method: e7
+    seed: 1
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_1/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e7_s1_f3.yaml
+    config_sha256: 4908fb6cd4d89bed469ee4930a64a44d22f027c8dd3aa65e0d80555f45f140c0
+  e7_s1_f4:
+    method: e7
+    seed: 1
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_1/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e7_s1_f4.yaml
+    config_sha256: f02070db0935c1afe2b336514490797b2173f79fb734ae512848abeb90331b17
+  e7_s2_fixed:
+    method: e7
+    seed: 2
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_2/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e7_s2_fixed.yaml
+    config_sha256: aa2909b226359be8d0fe090db031cafc1f2905a63feddc2398febd564b0cbfa3
+  e7_s2_f1:
+    method: e7
+    seed: 2
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_2/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e7_s2_f1.yaml
+    config_sha256: 63c27828a2541ff8260b6e1944a1977b87fcd79ecf05361460d3ef06580857fe
+  e7_s2_f2:
+    method: e7
+    seed: 2
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_2/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e7_s2_f2.yaml
+    config_sha256: 7240bfaeb357dc26125fdb585f0d221154649f2ce00255bb6b863e0b3bd3d50d
+  e7_s2_f3:
+    method: e7
+    seed: 2
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_2/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e7_s2_f3.yaml
+    config_sha256: e2851e27dbb9f01af36cff88c098f5eb46044f832dc8cfd9450be5d8cf56b3cf
+  e7_s2_f4:
+    method: e7
+    seed: 2
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e7/seed_2/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e7_s2_f4.yaml
+    config_sha256: d81739c538d900927f809b6fbc6cb816a4e93db2f56de16c279b003dfc4530c7
+  e8_s0_fixed:
+    method: e8
+    seed: 0
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_0/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e8_s0_fixed.yaml
+    config_sha256: 588dabebb218e4a7ddcd4806381fbf6753cf95c63fbe60088c06236b21c3c9ba
+  e8_s0_f1:
+    method: e8
+    seed: 0
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_0/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e8_s0_f1.yaml
+    config_sha256: 005397065d7b31ee2545dabe87c27b5adb5956e561272a0d0ca6935e19030224
+  e8_s0_f2:
+    method: e8
+    seed: 0
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_0/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e8_s0_f2.yaml
+    config_sha256: 9742b2c719c5380d8ce4993e9fe86e02ee5f3aded0df825a20cc2cc5677d4ddc
+  e8_s0_f3:
+    method: e8
+    seed: 0
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_0/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e8_s0_f3.yaml
+    config_sha256: bcb05ad9ae3107fcb802edf4dce45d887812480164bc5a02f26c0cf5b8cb87a6
+  e8_s0_f4:
+    method: e8
+    seed: 0
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_0/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e8_s0_f4.yaml
+    config_sha256: e75bb06c2be5e4681fb5cb71221ec74fd22c7e2774b9c312aee2f96e32c9096f
+  e8_s1_fixed:
+    method: e8
+    seed: 1
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_1/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e8_s1_fixed.yaml
+    config_sha256: 043625873d3527fe8c84f29802b650c2a01b8bcf337caae6639bb2b36c342746
+  e8_s1_f1:
+    method: e8
+    seed: 1
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_1/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e8_s1_f1.yaml
+    config_sha256: 98bd3917cfe2d5825c1eee01bd614020d30ee25006697c819fb697756fce4a94
+  e8_s1_f2:
+    method: e8
+    seed: 1
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_1/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e8_s1_f2.yaml
+    config_sha256: f6e3f2da71aa3c16de7edb20c9c2bff56ea1730e533acdd21367fd600f51b577
+  e8_s1_f3:
+    method: e8
+    seed: 1
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_1/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e8_s1_f3.yaml
+    config_sha256: 498c8b5631a173084790fa6c8cca5242d4ff31c3d9547c0964a61657215fd1b2
+  e8_s1_f4:
+    method: e8
+    seed: 1
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_1/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e8_s1_f4.yaml
+    config_sha256: 8e2f15550829c236ae1ec6bb93281723f38f7ebf3fd8c808abd063fcaaf878c2
+  e8_s2_fixed:
+    method: e8
+    seed: 2
+    fold: null
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_2/fixed_val
+    config: outputs/m6_final_20261203/configs/v2/e8_s2_fixed.yaml
+    config_sha256: 73eee8c1f00202636c4acf1217465264635072ce9e073a78b429530397e852d7
+  e8_s2_f1:
+    method: e8
+    seed: 2
+    fold: 1
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_2/fold_1
+    config: outputs/m6_final_20261203/configs/v2/e8_s2_f1.yaml
+    config_sha256: cdf7e915fe0188c30c6fa14b5f8205da708a57e3b9d9fc074dd9296d2df72780
+  e8_s2_f2:
+    method: e8
+    seed: 2
+    fold: 2
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_2/fold_2
+    config: outputs/m6_final_20261203/configs/v2/e8_s2_f2.yaml
+    config_sha256: d654b62920953096e8d78dce4696d9b9c52ce97427d48537afbcd8d0515c542d
+  e8_s2_f3:
+    method: e8
+    seed: 2
+    fold: 3
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_2/fold_3
+    config: outputs/m6_final_20261203/configs/v2/e8_s2_f3.yaml
+    config_sha256: 10a31860121cd8acf981cc34267d9fc943103c942f7ba68219ce51860312a0dc
+  e8_s2_f4:
+    method: e8
+    seed: 2
+    fold: 4
+    output_dir: outputs/m6_final_20261203/v2/e8/seed_2/fold_4
+    config: outputs/m6_final_20261203/configs/v2/e8_s2_f4.yaml
+    config_sha256: 2217051269c3d5935bce9d959a8c1074cc73988f86b62ae9d25ba2f23144b427
+holdout:
+  V1_e0_s0_fixed:
+    method: e0
+    seed: 0
+    checkpoint: outputs/m3_representations_20261203/e0/seed_0/fixed_val/last.pt
+    checkpoint_sha256: 2f2ad32a70a95b2f3c78ba08dbf33defa505cd2705761b7c3320cf5f988333a8
+    training_config: outputs/m3_representations_20261203/e0/seed_0/fixed_val/config.yaml
+    training_config_sha256: 6f0fee390880bc8109baea44e786c2ced33e03f8362624d96a168d88fa0b0010
+    config: outputs/m6_final_20261203/configs/v1_holdout/e0_s0_fixed.yaml
+    config_sha256: 0574c46c1e38080a75974bac5684079a185017409dd6cdff5c19dfe9e83a228b
+    output: outputs/m6_final_20261203/holdout/V1/e0_s0_fixed
+    vocabulary: V1
+  V2_e0_s0_fixed:
+    method: e0
+    seed: 0
+    checkpoint: outputs/m6_final_20261203/v2/e0/seed_0/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e0_s0_fixed.yaml
+    config_sha256: fb0f7efecc704a159014b072596740357e63a3eeb05f07184d830131789080df
+    output: outputs/m6_final_20261203/holdout/V2/e0_s0_fixed
+    vocabulary: V2
+  V1_e0_s1_fixed:
+    method: e0
+    seed: 1
+    checkpoint: outputs/m3_representations_20261203/e0/seed_1/fixed_val/last.pt
+    checkpoint_sha256: 51c286a82627e752e6822b9827a57a95d23d2a7cfa7df6d04ab5242158b9e1e1
+    training_config: outputs/m3_representations_20261203/e0/seed_1/fixed_val/config.yaml
+    training_config_sha256: a56bdd242b0fecdf45c526ae6997a3955c8bf79afbc84c76b6c1c363fa6f84ec
+    config: outputs/m6_final_20261203/configs/v1_holdout/e0_s1_fixed.yaml
+    config_sha256: 1aed3fad978744b5635dce58c8c31c1e492c37308d6dcc68dd1950318d6ad202
+    output: outputs/m6_final_20261203/holdout/V1/e0_s1_fixed
+    vocabulary: V1
+  V2_e0_s1_fixed:
+    method: e0
+    seed: 1
+    checkpoint: outputs/m6_final_20261203/v2/e0/seed_1/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e0_s1_fixed.yaml
+    config_sha256: b431c7c4b23540b28b2b322d970a38e56db1c7f4b71aafe373fd2426c0cf8ddf
+    output: outputs/m6_final_20261203/holdout/V2/e0_s1_fixed
+    vocabulary: V2
+  V1_e0_s2_fixed:
+    method: e0
+    seed: 2
+    checkpoint: outputs/m3_representations_20261203/e0/seed_2/fixed_val/last.pt
+    checkpoint_sha256: e59c28ab0b6f771bc71415f91fcad419e44f6283fbfa124a58fd09c3a955b0c4
+    training_config: outputs/m3_representations_20261203/e0/seed_2/fixed_val/config.yaml
+    training_config_sha256: 2aef495754180916bd50aab0a24f8d7ca3b2deedffc4f817c06a9e7b2e028c15
+    config: outputs/m6_final_20261203/configs/v1_holdout/e0_s2_fixed.yaml
+    config_sha256: 23a539984d2c4bc3af55bece3e65b26295ab259599df75f4c4499f19b6d030d4
+    output: outputs/m6_final_20261203/holdout/V1/e0_s2_fixed
+    vocabulary: V1
+  V2_e0_s2_fixed:
+    method: e0
+    seed: 2
+    checkpoint: outputs/m6_final_20261203/v2/e0/seed_2/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e0_s2_fixed.yaml
+    config_sha256: fb4b2ca116ebe8560c689f07325b7250dc602974804729b194a61edd5c1dd0f8
+    output: outputs/m6_final_20261203/holdout/V2/e0_s2_fixed
+    vocabulary: V2
+  V1_e1_s0_fixed:
+    method: e1
+    seed: 0
+    checkpoint: outputs/m3_representations_20261203/e1/seed_0/fixed_val/last.pt
+    checkpoint_sha256: 6d1ac6e6c3019977e3461bd5b19d49b9e0ecf28f096fddc6946fa60b86f08d6e
+    training_config: outputs/m3_representations_20261203/e1/seed_0/fixed_val/config.yaml
+    training_config_sha256: 7eafdf738d38b123ba91592a66052a059a5e703ae4204040484596dfa02ab69f
+    config: outputs/m6_final_20261203/configs/v1_holdout/e1_s0_fixed.yaml
+    config_sha256: 8563bcf9553d21bd311ae9166766c5e358f72851be7a8b41acf300f6ae823a66
+    output: outputs/m6_final_20261203/holdout/V1/e1_s0_fixed
+    vocabulary: V1
+  V2_e1_s0_fixed:
+    method: e1
+    seed: 0
+    checkpoint: outputs/m6_final_20261203/v2/e1/seed_0/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e1_s0_fixed.yaml
+    config_sha256: 91abadf067e330d3810d63f97a34393a06e201664fc10ab367d5c41e8246a940
+    output: outputs/m6_final_20261203/holdout/V2/e1_s0_fixed
+    vocabulary: V2
+  V1_e1_s1_fixed:
+    method: e1
+    seed: 1
+    checkpoint: outputs/m3_representations_20261203/e1/seed_1/fixed_val/last.pt
+    checkpoint_sha256: 708cc7a689d90a3aa351be627e1f692515599af7b8f2201bc2bfa9bde95606d5
+    training_config: outputs/m3_representations_20261203/e1/seed_1/fixed_val/config.yaml
+    training_config_sha256: 5cdacc1b7384f23b5a7e704a8807db91d87ba5ad9fc7d1ec36cd3ebaf708f90c
+    config: outputs/m6_final_20261203/configs/v1_holdout/e1_s1_fixed.yaml
+    config_sha256: a3ff11cebdd9ad61bbe5cd890f5c3d13328b67931fcd2fe2aed1cb992e17be82
+    output: outputs/m6_final_20261203/holdout/V1/e1_s1_fixed
+    vocabulary: V1
+  V2_e1_s1_fixed:
+    method: e1
+    seed: 1
+    checkpoint: outputs/m6_final_20261203/v2/e1/seed_1/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e1_s1_fixed.yaml
+    config_sha256: f6829f2c523cdca58da32b6fa6f4e8a7f6ab9350348c518a76ad4cd61e3cb88b
+    output: outputs/m6_final_20261203/holdout/V2/e1_s1_fixed
+    vocabulary: V2
+  V1_e1_s2_fixed:
+    method: e1
+    seed: 2
+    checkpoint: outputs/m3_representations_20261203/e1/seed_2/fixed_val/last.pt
+    checkpoint_sha256: f76cbc643dc3c3990d32bbcfa8f610020b8bf89be6a9ec5b8aa822dcdaa38198
+    training_config: outputs/m3_representations_20261203/e1/seed_2/fixed_val/config.yaml
+    training_config_sha256: 85445ca578c0f96ba134183d7ad5318617d345165793d8423bd31eb308169efc
+    config: outputs/m6_final_20261203/configs/v1_holdout/e1_s2_fixed.yaml
+    config_sha256: aed4ba9c72e497bdb3b651009322882ade5fd4a19ced4fe25c13f0ffacb6d43a
+    output: outputs/m6_final_20261203/holdout/V1/e1_s2_fixed
+    vocabulary: V1
+  V2_e1_s2_fixed:
+    method: e1
+    seed: 2
+    checkpoint: outputs/m6_final_20261203/v2/e1/seed_2/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e1_s2_fixed.yaml
+    config_sha256: ca3bc866ca81135176c1cb3a26aa5873eefd3e31d9d2650e8f7beca0b4481ab8
+    output: outputs/m6_final_20261203/holdout/V2/e1_s2_fixed
+    vocabulary: V2
+  V1_e3_s0_fixed:
+    method: e3
+    seed: 0
+    checkpoint: outputs/m3_representations_20261203/e3/seed_0/fixed_val/last.pt
+    checkpoint_sha256: d4738039e3a9b933eb1e91657b73507b85ff15875dd4c1291b02b019d6350f57
+    training_config: outputs/m3_representations_20261203/e3/seed_0/fixed_val/config.yaml
+    training_config_sha256: b74cf048f5aa7ee4a7a9f8a096edba8801879a83adde357a1b810b145d1c1f09
+    config: outputs/m6_final_20261203/configs/v1_holdout/e3_s0_fixed.yaml
+    config_sha256: 3f0f9f664f88908e5a4bd31d9a5cfaaf89dd15f86c1891059d5dac6cf90f89b7
+    output: outputs/m6_final_20261203/holdout/V1/e3_s0_fixed
+    vocabulary: V1
+  V2_e3_s0_fixed:
+    method: e3
+    seed: 0
+    checkpoint: outputs/m6_final_20261203/v2/e3/seed_0/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e3_s0_fixed.yaml
+    config_sha256: e50fd01780f8dedaa6045e32a888ac86ca87de26421ac55758e5d1d2181dba26
+    output: outputs/m6_final_20261203/holdout/V2/e3_s0_fixed
+    vocabulary: V2
+  V1_e3_s1_fixed:
+    method: e3
+    seed: 1
+    checkpoint: outputs/m3_representations_20261203/e3/seed_1/fixed_val/last.pt
+    checkpoint_sha256: 6cd64628a5db5c668ef35674b872e8151b59727fd3fe22a52b9d05837030b0f5
+    training_config: outputs/m3_representations_20261203/e3/seed_1/fixed_val/config.yaml
+    training_config_sha256: 4c006c4bb0aa20a42b4a773ebfb3e14ebcdeca8f02a2e540725b02e793b7f415
+    config: outputs/m6_final_20261203/configs/v1_holdout/e3_s1_fixed.yaml
+    config_sha256: af2b3e584e5c26cf9efe2a1ee2938ad7bd54138379e10ebf8fb84cc78dfc391b
+    output: outputs/m6_final_20261203/holdout/V1/e3_s1_fixed
+    vocabulary: V1
+  V2_e3_s1_fixed:
+    method: e3
+    seed: 1
+    checkpoint: outputs/m6_final_20261203/v2/e3/seed_1/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e3_s1_fixed.yaml
+    config_sha256: e44f890d18b7b71e4871386b0d87cc8bd4a180bb7a59389f4d42a02c92c44a6f
+    output: outputs/m6_final_20261203/holdout/V2/e3_s1_fixed
+    vocabulary: V2
+  V1_e3_s2_fixed:
+    method: e3
+    seed: 2
+    checkpoint: outputs/m3_representations_20261203/e3/seed_2/fixed_val/last.pt
+    checkpoint_sha256: 9d22cda79fb493ced4f769bacc084d7a2c41a97b392c78d4b40962794bc1efeb
+    training_config: outputs/m3_representations_20261203/e3/seed_2/fixed_val/config.yaml
+    training_config_sha256: 909e9cee9604e42925b5f03ba48ce803c82c9bb29756d3d4f1e9735511960705
+    config: outputs/m6_final_20261203/configs/v1_holdout/e3_s2_fixed.yaml
+    config_sha256: 7e7be8f5e63679a9b5855996eba07f87ee2ec155f2970ff51eac22e06a3b7056
+    output: outputs/m6_final_20261203/holdout/V1/e3_s2_fixed
+    vocabulary: V1
+  V2_e3_s2_fixed:
+    method: e3
+    seed: 2
+    checkpoint: outputs/m6_final_20261203/v2/e3/seed_2/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e3_s2_fixed.yaml
+    config_sha256: 8388b1b4f63cd8eded0a103157244db6020418155ad8ac4f87c9d09511e8bb37
+    output: outputs/m6_final_20261203/holdout/V2/e3_s2_fixed
+    vocabulary: V2
+  V1_e4_g4_s0_fixed:
+    method: e4_g4
+    seed: 0
+    checkpoint: outputs/m3_representations_20261203/e4_g4/seed_0/fixed_val/last.pt
+    checkpoint_sha256: 903b46b7ef5193dcf52d3d33ab79d79f7b53cef59fe51ed3936998c258ae8dda
+    training_config: outputs/m3_representations_20261203/e4_g4/seed_0/fixed_val/config.yaml
+    training_config_sha256: ccc10d5831ea32510fa196b8d1b37d75c55e6363b80e9e91d84291b41cbca2c7
+    config: outputs/m6_final_20261203/configs/v1_holdout/e4_g4_s0_fixed.yaml
+    config_sha256: ebd6703190a568502eb3d56b5910925e80d2f8cc3357605358e76eda3fe97eab
+    output: outputs/m6_final_20261203/holdout/V1/e4_g4_s0_fixed
+    vocabulary: V1
+  V2_e4_g4_s0_fixed:
+    method: e4_g4
+    seed: 0
+    checkpoint: outputs/m6_final_20261203/v2/e4_g4/seed_0/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s0_fixed.yaml
+    config_sha256: bcc1f4c97f77fcf8a541b2e1751b9c5d9b6beb034f0b6c4a472c5cb551b609a2
+    output: outputs/m6_final_20261203/holdout/V2/e4_g4_s0_fixed
+    vocabulary: V2
+  V1_e4_g4_s1_fixed:
+    method: e4_g4
+    seed: 1
+    checkpoint: outputs/m3_representations_20261203/e4_g4/seed_1/fixed_val/last.pt
+    checkpoint_sha256: 0f79b9fcabb4d1b592f4e32f1317342aab9148493a7542e7d5bc41c015a56d1a
+    training_config: outputs/m3_representations_20261203/e4_g4/seed_1/fixed_val/config.yaml
+    training_config_sha256: 224e3c7d2805b08cd1dfcfcc0feedc19da658cd334625b2b99e4ffdd554c501f
+    config: outputs/m6_final_20261203/configs/v1_holdout/e4_g4_s1_fixed.yaml
+    config_sha256: a22d89c8fea1e42268f6d68bfb8acb91d014925ede6fd9b495fe86e36a40406c
+    output: outputs/m6_final_20261203/holdout/V1/e4_g4_s1_fixed
+    vocabulary: V1
+  V2_e4_g4_s1_fixed:
+    method: e4_g4
+    seed: 1
+    checkpoint: outputs/m6_final_20261203/v2/e4_g4/seed_1/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s1_fixed.yaml
+    config_sha256: 476899e4c5792f63df7943c7dbbf1bcb0f499392c4c5fced4f4cfea162c16115
+    output: outputs/m6_final_20261203/holdout/V2/e4_g4_s1_fixed
+    vocabulary: V2
+  V1_e4_g4_s2_fixed:
+    method: e4_g4
+    seed: 2
+    checkpoint: outputs/m3_representations_20261203/e4_g4/seed_2/fixed_val/last.pt
+    checkpoint_sha256: 9eddd0a2d325d9932d6194b4b78bafd0ee72719a09fa1475c147685637b94377
+    training_config: outputs/m3_representations_20261203/e4_g4/seed_2/fixed_val/config.yaml
+    training_config_sha256: a43cac58c43ce02d4011b20229865e24711707bb400ba486b259565d455c2d83
+    config: outputs/m6_final_20261203/configs/v1_holdout/e4_g4_s2_fixed.yaml
+    config_sha256: d705989cfbe1d52ecdd51943ef042e834bbad1910eb9b98255438b8e649ed570
+    output: outputs/m6_final_20261203/holdout/V1/e4_g4_s2_fixed
+    vocabulary: V1
+  V2_e4_g4_s2_fixed:
+    method: e4_g4
+    seed: 2
+    checkpoint: outputs/m6_final_20261203/v2/e4_g4/seed_2/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e4_g4_s2_fixed.yaml
+    config_sha256: 3d0a6676f2b93628d68c60a7ea26f5a3eea5608bd6858676acbf8d654a56d1d6
+    output: outputs/m6_final_20261203/holdout/V2/e4_g4_s2_fixed
+    vocabulary: V2
+  V1_e5_s0_fixed:
+    method: e5
+    seed: 0
+    checkpoint: outputs/m4_regions_20261203/e5/seed_0/fixed_val/last.pt
+    checkpoint_sha256: 1cdc568fbfbb99b1abb8bbebed8956bf9f32f3db555421bc6cfa1ce8bf200f19
+    training_config: outputs/m4_regions_20261203/e5/seed_0/fixed_val/config.yaml
+    training_config_sha256: eae87c16a85ea6d61e18b370cf5ca66fa48d2521a47c86c3d04ff8ad423977eb
+    config: outputs/m6_final_20261203/configs/v1_holdout/e5_s0_fixed.yaml
+    config_sha256: 27d0e831bde33fcbc3b7fdf749f832181ac3bec8b357bdefc55c88779dbd5f4d
+    output: outputs/m6_final_20261203/holdout/V1/e5_s0_fixed
+    vocabulary: V1
+  V2_e5_s0_fixed:
+    method: e5
+    seed: 0
+    checkpoint: outputs/m6_final_20261203/v2/e5/seed_0/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e5_s0_fixed.yaml
+    config_sha256: d0b5aac6e49e27d5089be9c4fdcd7b42bf9b1a5ad8f89fe815b6de653555831a
+    output: outputs/m6_final_20261203/holdout/V2/e5_s0_fixed
+    vocabulary: V2
+  V1_e5_s1_fixed:
+    method: e5
+    seed: 1
+    checkpoint: outputs/m4_regions_20261203/e5/seed_1/fixed_val/last.pt
+    checkpoint_sha256: 89d42de9c24a9d7bb0ffcfc6fd90008b94c5aecccf75756ecefb3cc83b7ac85d
+    training_config: outputs/m4_regions_20261203/e5/seed_1/fixed_val/config.yaml
+    training_config_sha256: 1c4650fcc1bcf7fc25053dcb5f4ca72f1d8899b569c0c403d0a37959d6f0adb5
+    config: outputs/m6_final_20261203/configs/v1_holdout/e5_s1_fixed.yaml
+    config_sha256: 454fcc2d5c11b4ae0ce9e3be8f95d7a68dbd281c56f8aab97592c42f8354d942
+    output: outputs/m6_final_20261203/holdout/V1/e5_s1_fixed
+    vocabulary: V1
+  V2_e5_s1_fixed:
+    method: e5
+    seed: 1
+    checkpoint: outputs/m6_final_20261203/v2/e5/seed_1/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e5_s1_fixed.yaml
+    config_sha256: 7339da9eeedd5d2f3f6780703c818917f394fdb3eeb27ecdfb2eb22df36217e7
+    output: outputs/m6_final_20261203/holdout/V2/e5_s1_fixed
+    vocabulary: V2
+  V1_e5_s2_fixed:
+    method: e5
+    seed: 2
+    checkpoint: outputs/m4_regions_20261203/e5/seed_2/fixed_val/last.pt
+    checkpoint_sha256: 4223b4866f13b912434628b0ac8c5cfbc7957815ebfc21ea56bfbd30027b5a7a
+    training_config: outputs/m4_regions_20261203/e5/seed_2/fixed_val/config.yaml
+    training_config_sha256: 3729393637db407de6e07649ce3236edc96351aad769df7915666fea4d2844e2
+    config: outputs/m6_final_20261203/configs/v1_holdout/e5_s2_fixed.yaml
+    config_sha256: 21539920569066a15f688ce243e3677bfae1bfad23159ea605616c7d0573ffa2
+    output: outputs/m6_final_20261203/holdout/V1/e5_s2_fixed
+    vocabulary: V1
+  V2_e5_s2_fixed:
+    method: e5
+    seed: 2
+    checkpoint: outputs/m6_final_20261203/v2/e5/seed_2/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e5_s2_fixed.yaml
+    config_sha256: aaa6b6bec8a415b71a884fa457167a09be9a9149fb01bb0cbcc0fb76b2d71e6e
+    output: outputs/m6_final_20261203/holdout/V2/e5_s2_fixed
+    vocabulary: V2
+  V1_e6_s0_fixed:
+    method: e6
+    seed: 0
+    checkpoint: outputs/m4_regions_20261203/e6/seed_0/fixed_val/last.pt
+    checkpoint_sha256: 52bfd711a32812548f0d7302b42133084e6069643d48846c6daf4dac2284bfec
+    training_config: outputs/m4_regions_20261203/e6/seed_0/fixed_val/config.yaml
+    training_config_sha256: 753af6551d88a3debf97ee522d0586b58c4b291010e312ef24490b3af75249c6
+    config: outputs/m6_final_20261203/configs/v1_holdout/e6_s0_fixed.yaml
+    config_sha256: e70166db63d4594edcb7a72494f2b588cc3f4f8ac077292f09124f19a241ebab
+    output: outputs/m6_final_20261203/holdout/V1/e6_s0_fixed
+    vocabulary: V1
+  V2_e6_s0_fixed:
+    method: e6
+    seed: 0
+    checkpoint: outputs/m6_final_20261203/v2/e6/seed_0/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e6_s0_fixed.yaml
+    config_sha256: 879728798d186fa54bdabb827a6bf36c9485c279eb1857336181cc8e026834c9
+    output: outputs/m6_final_20261203/holdout/V2/e6_s0_fixed
+    vocabulary: V2
+  V1_e6_s1_fixed:
+    method: e6
+    seed: 1
+    checkpoint: outputs/m4_regions_20261203/e6/seed_1/fixed_val/last.pt
+    checkpoint_sha256: bfd237ea0e2570cef181892eabb20bde2584503fe9c9338dd976eca856943d56
+    training_config: outputs/m4_regions_20261203/e6/seed_1/fixed_val/config.yaml
+    training_config_sha256: 3bf2b1a763d0a202c9f84a49d87b1d19027dc8f1593d7b1fdced18af7484ef3b
+    config: outputs/m6_final_20261203/configs/v1_holdout/e6_s1_fixed.yaml
+    config_sha256: 94ac543608d3af34c0b52538cbd8e88581313a1b80e0d84043a5dd80e99ad020
+    output: outputs/m6_final_20261203/holdout/V1/e6_s1_fixed
+    vocabulary: V1
+  V2_e6_s1_fixed:
+    method: e6
+    seed: 1
+    checkpoint: outputs/m6_final_20261203/v2/e6/seed_1/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e6_s1_fixed.yaml
+    config_sha256: 2fa0aec1b7fe948a3a9c756e169b843d3e3e42260019f2fbb7d076d66b50cdfb
+    output: outputs/m6_final_20261203/holdout/V2/e6_s1_fixed
+    vocabulary: V2
+  V1_e6_s2_fixed:
+    method: e6
+    seed: 2
+    checkpoint: outputs/m4_regions_20261203/e6/seed_2/fixed_val/last.pt
+    checkpoint_sha256: 079b5c0f58c20eafdc57643a3928881bade6fbe157ad12111d6eb090947fc2de
+    training_config: outputs/m4_regions_20261203/e6/seed_2/fixed_val/config.yaml
+    training_config_sha256: b01964c327c4bf141c1720d4df5e79da0f390eb99286579d8d714daf79825b01
+    config: outputs/m6_final_20261203/configs/v1_holdout/e6_s2_fixed.yaml
+    config_sha256: 4d7423527844e2be3e6266aaf4276f77fa436d28107d592956bf32f73d11076f
+    output: outputs/m6_final_20261203/holdout/V1/e6_s2_fixed
+    vocabulary: V1
+  V2_e6_s2_fixed:
+    method: e6
+    seed: 2
+    checkpoint: outputs/m6_final_20261203/v2/e6/seed_2/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e6_s2_fixed.yaml
+    config_sha256: 091b49e1c6ca5098f59f72c34a0aa0a9d1cfa37dd5791c2a18361ff269bfb128
+    output: outputs/m6_final_20261203/holdout/V2/e6_s2_fixed
+    vocabulary: V2
+  V1_e7_s0_fixed:
+    method: e7
+    seed: 0
+    checkpoint: outputs/m5_learnable_20261203/e7/seed_0/fixed_val/last.pt
+    checkpoint_sha256: 3eb79e1612a06f636b664186077c4365a2ac58c4d85c43bb036beba7939ab9f1
+    training_config: outputs/m5_learnable_20261203/e7/seed_0/fixed_val/config.yaml
+    training_config_sha256: 0ecd8e3fe9eea10246c3d1b1bae2a9bf4ee0fc9175dafd47fa3eb26c99b3344f
+    config: outputs/m6_final_20261203/configs/v1_holdout/e7_s0_fixed.yaml
+    config_sha256: c89dffdde5a3b1b8bf17e7c50e6d5dcce5a7c3a40265989809cd3e8b068f0682
+    output: outputs/m6_final_20261203/holdout/V1/e7_s0_fixed
+    vocabulary: V1
+  V2_e7_s0_fixed:
+    method: e7
+    seed: 0
+    checkpoint: outputs/m6_final_20261203/v2/e7/seed_0/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e7_s0_fixed.yaml
+    config_sha256: 660594799ca80a7bed290137ba3670b6fe4b0e8bc1bdf65b56d27e5880a283d2
+    output: outputs/m6_final_20261203/holdout/V2/e7_s0_fixed
+    vocabulary: V2
+  V1_e7_s1_fixed:
+    method: e7
+    seed: 1
+    checkpoint: outputs/m5_learnable_20261203/e7/seed_1/fixed_val/last.pt
+    checkpoint_sha256: 9422d4834da1fc9a4bffc34957c2064dff430bb362334bdf8db43ab753932a1c
+    training_config: outputs/m5_learnable_20261203/e7/seed_1/fixed_val/config.yaml
+    training_config_sha256: cf521eda75ab896a8821b99b188d353dcec20c789722cd93b35e9f853928ac03
+    config: outputs/m6_final_20261203/configs/v1_holdout/e7_s1_fixed.yaml
+    config_sha256: fc62b62c9c2404ddec4a908e2cd8318a2f23c4da89a69814a6dfdd1107a740fe
+    output: outputs/m6_final_20261203/holdout/V1/e7_s1_fixed
+    vocabulary: V1
+  V2_e7_s1_fixed:
+    method: e7
+    seed: 1
+    checkpoint: outputs/m6_final_20261203/v2/e7/seed_1/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e7_s1_fixed.yaml
+    config_sha256: c8c4a8a5a3aeb4be39c6e1342248df3f2e0506d435a62885d2e5f21f3eabdeb4
+    output: outputs/m6_final_20261203/holdout/V2/e7_s1_fixed
+    vocabulary: V2
+  V1_e7_s2_fixed:
+    method: e7
+    seed: 2
+    checkpoint: outputs/m5_learnable_20261203/e7/seed_2/fixed_val/last.pt
+    checkpoint_sha256: 3cb37e88154403b4723f61422fb19b2aee5fc6ee8089df0d2a3b3ad3645c2120
+    training_config: outputs/m5_learnable_20261203/e7/seed_2/fixed_val/config.yaml
+    training_config_sha256: 58466badcaa68be5ee0d4597146427c9974decfb95d2302a690ee19cf99e90a8
+    config: outputs/m6_final_20261203/configs/v1_holdout/e7_s2_fixed.yaml
+    config_sha256: 9e8a3058a222de7c71b48ec52a01a6b56d3876bb22076d5d74bc92868764927e
+    output: outputs/m6_final_20261203/holdout/V1/e7_s2_fixed
+    vocabulary: V1
+  V2_e7_s2_fixed:
+    method: e7
+    seed: 2
+    checkpoint: outputs/m6_final_20261203/v2/e7/seed_2/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e7_s2_fixed.yaml
+    config_sha256: aa2909b226359be8d0fe090db031cafc1f2905a63feddc2398febd564b0cbfa3
+    output: outputs/m6_final_20261203/holdout/V2/e7_s2_fixed
+    vocabulary: V2
+  V1_e8_s0_fixed:
+    method: e8
+    seed: 0
+    checkpoint: outputs/m5_learnable_20261203/e8/seed_0/fixed_val/last.pt
+    checkpoint_sha256: 796e612dd45a39d26aaf32a93c16829b25c058a71762708e0ab754503fa61e83
+    training_config: outputs/m5_learnable_20261203/e8/seed_0/fixed_val/config.yaml
+    training_config_sha256: bf19406cb02f2c04ee1916b3275cb1ea0a37d7a64a1bb53595a3c6b1d65c6601
+    config: outputs/m6_final_20261203/configs/v1_holdout/e8_s0_fixed.yaml
+    config_sha256: c052c988865f5ea9b1e799385e6e0151885bca7b9b97adaabec51626acd8db27
+    output: outputs/m6_final_20261203/holdout/V1/e8_s0_fixed
+    vocabulary: V1
+  V2_e8_s0_fixed:
+    method: e8
+    seed: 0
+    checkpoint: outputs/m6_final_20261203/v2/e8/seed_0/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e8_s0_fixed.yaml
+    config_sha256: 588dabebb218e4a7ddcd4806381fbf6753cf95c63fbe60088c06236b21c3c9ba
+    output: outputs/m6_final_20261203/holdout/V2/e8_s0_fixed
+    vocabulary: V2
+  V1_e8_s1_fixed:
+    method: e8
+    seed: 1
+    checkpoint: outputs/m5_learnable_20261203/e8/seed_1/fixed_val/last.pt
+    checkpoint_sha256: 1fdeade664b39e8864fb2996f40a8e239bfcf07bf6d13c2e47359395162f795a
+    training_config: outputs/m5_learnable_20261203/e8/seed_1/fixed_val/config.yaml
+    training_config_sha256: b0e4dbda7da21f024f4a6eff7a671ada63419a5e263867ebe0b2648b6d8ef396
+    config: outputs/m6_final_20261203/configs/v1_holdout/e8_s1_fixed.yaml
+    config_sha256: e9aa097dadb11edcb6e63eda93b283ae15781cca8b1de8482c7db94729b1297a
+    output: outputs/m6_final_20261203/holdout/V1/e8_s1_fixed
+    vocabulary: V1
+  V2_e8_s1_fixed:
+    method: e8
+    seed: 1
+    checkpoint: outputs/m6_final_20261203/v2/e8/seed_1/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e8_s1_fixed.yaml
+    config_sha256: 043625873d3527fe8c84f29802b650c2a01b8bcf337caae6639bb2b36c342746
+    output: outputs/m6_final_20261203/holdout/V2/e8_s1_fixed
+    vocabulary: V2
+  V1_e8_s2_fixed:
+    method: e8
+    seed: 2
+    checkpoint: outputs/m5_learnable_20261203/e8/seed_2/fixed_val/last.pt
+    checkpoint_sha256: 3fd48f941dbe508fa483a77a40cfc6c5165e7a737e48bc957e7fe1f1fea1a771
+    training_config: outputs/m5_learnable_20261203/e8/seed_2/fixed_val/config.yaml
+    training_config_sha256: 59a07f08a3adb7226e7973cdc9ff92b6dc078958a93bd21b2c4bcf7058d0a6cf
+    config: outputs/m6_final_20261203/configs/v1_holdout/e8_s2_fixed.yaml
+    config_sha256: fd366ec76e7e4efbb60c0573a0fec0d1b6cfdb5647cc4a7739da76052bdec0b5
+    output: outputs/m6_final_20261203/holdout/V1/e8_s2_fixed
+    vocabulary: V1
+  V2_e8_s2_fixed:
+    method: e8
+    seed: 2
+    checkpoint: outputs/m6_final_20261203/v2/e8/seed_2/fixed_val/last.pt
+    config: outputs/m6_final_20261203/configs/v2/e8_s2_fixed.yaml
+    config_sha256: 73eee8c1f00202636c4acf1217465264635072ce9e073a78b429530397e852d7
+    output: outputs/m6_final_20261203/holdout/V2/e8_s2_fixed
+    vocabulary: V2
+log_marker: '### M6 冻结记录'
+roadmap_decisions_sha256: 23629d2bf67ceec730143ace35198c0807082b45f0ef01ed1ccde517a73162f2

@@ -1,0 +1,3 @@
+# Frozen pipeline files and split manifests are verified by byte-level SHA-256.
+* -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+*.png binary

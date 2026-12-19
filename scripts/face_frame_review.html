@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手与脸 · 逐帧区域核验</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2f4;color:#193548;margin:0;font:14px/1.5 "Microsoft YaHei",sans-serif}
+main{max-width:1380px;margin:auto;padding:18px 24px}header,nav,.row,.head,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.head{justify-content:space-between}h1{font-size:24px;letter-spacing:.03em;margin:0}small,.sub{color:#546d7b;font-size:13px}
+button,select{background:white;color:#233f52;font:inherit;border:1px solid #ccd9df;padding:6px 12px;border-radius:7px;cursor:pointer}
+button:hover{background:#e3f4f2}button.on,#play{background:#086c6b;color:white;border-color:#086c6b}
+button:focus-visible,select:focus-visible{outline:3px solid orange}
+nav{margin:14px 0}#words{display:flex;gap:5px}#words button{font-weight:bold;font-size:17px;padding:4px 17px}
+.card{background:white;padding:15px;border-radius:14px;border:1px solid #dbe5e9;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:12px}h2{font-size:16px;margin:0 0 10px}
+canvas{width:100%;display:block;border-radius:8px}#raw{object-fit:contain;width:100%;aspect-ratio:1;display:block;border-radius:8px;background:#102d37}
+.legend{font-size:12px;gap:10px;padding-top:9px}.legend b{font:700 14px Arial}.legend span{white-space:nowrap}
+#details{font-size:12px;color:#436073;margin-top:9px}#bars{font-size:12px;line-height:1.72;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:60px 1fr 1fr;gap:9px;align-items:center}.bar i{font-style:normal;display:block;text-align:right;padding-right:4px;border-radius:3px;background:linear-gradient(to right,var(--c) var(--x),#f0f4f6 var(--x))}
+.focus{font-weight:bold;color:#9b4c12}.track{margin:12px 0}.track .row{gap:7px}input[type=range]{accent-color:#08746e;min-width:100px;flex:1}
+#strip{display:flex;gap:6px;overflow:auto;padding:4px 2px 7px}#strip button{flex:1;min-width:54px;max-width:94px;font-size:11px;padding:2px;overflow:hidden}#strip img{width:100%;display:block;border-radius:4px}#strip em{height:5px;display:block;background:linear-gradient(to right,#f0a944 var(--x),#d8e4e7 var(--x));margin:3px 0}
+#note{background:#fff4db;color:#76430a;border-radius:8px;padding:9px 12px;font-size:13px;margin-top:10px}
+#extras{margin-left:auto;display:flex;align-items:center;gap:10px}#flag{font-weight:600;color:#9c4511}
+a{color:#086c6b}#jump{margin:7px 0}#jump button{font-size:12px;padding:5px 9px}
+details{font-size:13px;color:#476170}summary{cursor:pointer;color:#193548;font-weight:bold}
+@media(max-width:1030px){.grid{grid-template-columns:1fr 1fr}.grid section:last-child{grid-column:1/-1}main{padding:12px}}
+@media(max-width:630px){.grid{display:block}.card{margin-bottom:10px}#extras{margin:0}nav{gap:6px}}
+</style>
+<main>
+<header><h1>手与脸　<span style="font-weight:400">逐帧区域核验</span></h1><small id="meta"></small></header>
+<nav><div id="words"></div><label>手语者 <select id="person"></select></label>
+<select id="method" aria-label="编码器"><option value="e6">E6　平滑固定</option><option value="e5">E5　硬边界</option><option value="e8">E8　学习＋对称</option></select>
+<div id="extras"><select id="boxes" aria-label="显示范围"><option value="focus">关注区与竞争区</option><option value="face">全部头脸框</option><option value="all">全部身体区域</option><option value="none">隐藏区域</option></select>
+<label><input type="checkbox" id="zoom" checked>放大头脸</label><label><input type="checkbox" id="bones">手骨架</label></div></nav>
+<div class="grid">
+<section class="card"><div class="head"><h2 id="caption"></h2><small id="count"></small></div><img id="raw" alt="未叠加标记的原图"><div id="details"></div></section>
+<section class="card"><div class="head"><h2>区域与手部代表点</h2><small id="flag"></small></div><canvas id="view" width="840" height="840"></canvas>
+<div class="legend"><span><b style="color:#bb357b">●</b> 左手槽</span><span><b style="color:#0877bc">●</b> 右手槽</span><span>○ 手框中心</span><span>◆ 食指尖</span><span>＋ 区域中心</span></div><div class="legend" id="keys"></div></section>
+<section class="card"><h2>位置权重 <small>／ 每只手单独归一化</small></h2><div id="bars"></div><div id="note"></div></section>
+</div>
+<section class="card track"><div class="row"><button id="prev">上帧</button><button id="play">播放</button><button id="next">下帧</button><select id="speed" aria-label="播放帧率"><option value="500">2 帧/秒</option><option value="250" selected>4 帧/秒</option><option value="125">8 帧/秒</option></select>
+<input id="range" type="range" min="1" aria-label="当前帧"><button id="peak">关注权重峰值</button></div>
+<div id="strip"></div><div class="head"><small id="hint"></small><small>← → 切帧　空格播放　橙条为本帧两手较高的关注权重</small></div></section>
+<div id="jump" class="row">重点复核</div><details class="card"><summary>如何读图与核对异常</summary>
+<p>页面显示公开数据集全部正面抽帧，按原顺序播放，帧率为浏览设置。每个词的关注区用于定位，不能当成逐帧词义标注。“头”取头顶上方及上脸，“脸”取上脸至耳的七个通道。权重峰值取有效手中关注通道之和的最大值。关注区以外另显示每只手权重最高的非中性区域。区域框表示几何边界，E6、E8 的软权重可以延伸到框外。</p>
+<p>点 I 是第 8 号食指尖，C 是整手包围框中心。只判断为食指伸展时，C/I 的权重为 0/1，否则各半。图中空心小圆为 C，菱形为 I。框内十字为区域中心。按原图方向显示，左右为程序分配的手槽。中性空间没有独立矩形。缺手时网络收到中性补位，面板用“缺手”标记。脸锚点失效时关掉依赖它的通道，耳区仍可使用身体鼻点。无分数表示 15 维全零。</p>
+<p>“全部身体区域”会关闭放大。虚线为对侧手臂支撑直线，按至直线的垂距评分，阈值带未画出。另一手框以对侧手关键点均值为中心，腰部关闭。E8 取对应人员验证折的种子 0、第 50 轮，非折间均值。数值四舍五入。“脸”可同时命中多区。页面离线使用，无需联网。</p></details>
+</main>
+<script>/*DATA*/</script>
+<script>
+const $=id=>document.getElementById(id),names=['中性空间','头顶上方','上脸','眼','鼻','口','下脸','脸颊','耳','颈','肩','胸','腰','对侧臂','另一手'];
+const colors=['#8497a8','#ffb32e','#ffdb74','#98ff47','#16ffdf','#ffd02f','#ff8d47','#cf9aff','#ff70b3','#71daff','#ff988d','#13ecec','#888','#e8e9f8','#fff'];
+const handColor=['#ff77c1','#54ccff'],words=Object.keys(DATA.targets);
+let seq,idx=0,imgs=[],timer,word=words[0],method='e6',frame,targets;
+const focus=(f,h)=>f.hands[h]?targets.reduce((a,k)=>a+f.score[method][h][k],0):0;
+const peak=f=>Math.max(focus(f,0),focus(f,1));
+const pct=v=>v>0&&v<.0005?'＜0.1%':(v*100).toFixed(1)+'%';
+function leading(f,h,nonzero=false){
+ if(!f.hands[h])return -1;
+ let p=-1;f.score[method][h].forEach((v,k)=>{if((!nonzero||k)&&v>0&&(p<0||v>f.score[method][h][p]))p=k});return p
+}
+function membership(f,h){
+ if(!f.hands[h]||!f.pointOK[h][1])return '';
+ const g=method==='e8'?f.learned:f.fixed, [x,y]=f.points[h][1], hits=[];
+ for(let j=0;j<11;j++){
+  if(!f.valid[h][j])continue;
+  for(let s of ([2,6,7,9].includes(j)?[0,1]:[0])){
+   if(j===2&&!(f.faceMask[6+2*s]&&f.faceMask[7+2*s]))continue;
+   if(j===6&&!f.faceMask[4+s])continue;
+   const [cx,cy]=g.center[s][j],[a,b]=g.half[s][j];
+   if(Math.abs(x-cx)<=a&&Math.abs(y-cy)<=b){hits.push(names[j+1]);break}
+  }
+ }
+ return '<br>'+ (h?'右':'左')+'食指尖所在身体框　'+(hits.join('、')||'无')
+}
+function select(w,person,i){
+ sleading();word=w;targets=DATA.targets[w];seq=DATA.seqs.find(s=>s.word===w&&s.person===person);
+ $('person').value=person;document.querySelectorAll('#words button').forEach(b=>b.classList.toggle('on',b.textContent===w));
+ $('range').max=seq.frames.length;$('strip').replaceChildren();
+ imgs=seq.frames.map((f,j)=>{
+  const im=new Image(),b=document.createElement('button');im.src='data:image/jpeg;base64,'+f.jpg;
+  im.onload=()=>{if(seq.frames[idx]===f)draw()};b.append(im,document.createElement('em'),String(j+1));b.onclick=()=>{sleading();show(j)};$('strip').append(b);return im
+ });
+ let peaks=seq.frames.map(peak);
+ show(i===undefined?(Math.max(...peaks)>.0001?peaks.indexOf(Math.max(...peaks)):Math.floor(peaks.length/2)):i)
+}
+function show(i){
+ idx=(i+imgs.length)%imgs.length;frame=seq.frames[idx];const f=frame;
+ $('raw').src=imgs[idx].src;$('range').value=idx+1;$('count').textContent='第 '+(idx+1)+' / '+imgs.length+' 帧';
+ $('caption').textContent=word+'　·　'+seq.person+' 号原图';
+ $('details').textContent=f.file+'　行 '+f.source+'　验证折 '+seq.fold;
+ $('flag').textContent=[!f.body?'肩部缺失':'',!f.faceMask.every(Boolean)?'脸锚点不全':'',!f.hands.some(Boolean)?'双手缺失':''].filter(Boolean).join(' · ');
+ $('bars').innerHTML='<div class="bar"><b>区域</b><b>左手槽</b><b>右手槽</b></div>'+names.map((n,k)=>'<div class="bar '+(targets.includes(k)?'focus':'')+'"><span>'+n+'</span>'+[0,1].map(h=>{
+  let v=f.score[method][h][k];return '<i style="--x:'+(f.hands[h]?100*v:0)+'%;--c:'+(h?'#9bdff7':'#f6b1d6')+'">'+(!f.hands[h]?'—':(leading(f,h)===k?'● ':'')+pct(v))+'</i>'
+ }).join('')+'</div>').join('');
+ $('note').innerHTML=[0,1].map(h=>(h?'右':'左')+'　'+(!f.hands[h]?'缺手（中性补位）':(names[leading(f,h)]||'无分数')+'　C/I '+f.weights[h].join('/')+'　关注 '+pct(focus(f,h)))).join('<br>');
+ $('note').innerHTML+=membership(f,0)+membership(f,1);
+ $('hint').textContent='关注区　'+targets.map(k=>names[k]).join('、');
+ Array.from($('strip').children).forEach((b,j)=>{b.classList.toggle('on',j===idx);b.querySelector('em').style.setProperty('--x',100*peak(seq.frames[j])+'%');b.title='第 '+(j+1)+' 帧　'+pct(peak(seq.frames[j]))});
+ let el=$('strip').children[idx],strip=$('strip');if(el.offsetLeft-strip.offsetLeft-strip.scrollLeft<0||el.offsetLeft-strip.offsetLeft-strip.scrollLeft+el.offsetWidth>strip.clientWidth)strip.scrollLeft=el.offsetLeft-strip.offsetLeft-strip.clientWidth/2;
+ draw()
+}
+
+function draw(){
+ const im=imgs[idx];if(!im||!im.naturalWidth)return;
+ let f=frame,g=method==='e8'?f.learned:f.fixed,mode=$('boxes').value;
+ let ctx=$('view').getContext('2d'),size=840,zoom=$('zoom').checked&&mode!=='all',span=zoom?.44:1;
+ let anchor=f.poseMask[0]?f.pose[0]:[.5,.30];
+ let [ox,oy]=anchor.map(v=>Math.min(1-span,Math.max(0,v-span/2)));
+ let scale=size/span,xy=([x,y])=>[(x-ox)*scale,(y-oy)*scale];
+ ctx.drawImage(im,-ox*scale,-oy*scale,scale,scale);
+ let chosen=new Set([...targets,leading(f,0,true),leading(f,1,true)]);
+ let keys=new Set();
+ function line(a,b,color,width=3){ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+ function rect(k,c,r){
+  const [x,y]=xy(c),w=r[0]*scale,h=r[1]*scale;
+  keys.add(k);ctx.lineWidth=targets.includes(k)?5:3;ctx.strokeStyle=colors[k];ctx.shadowColor='#112139';ctx.shadowBlur=3;
+  ctx.strokeRect(x-w,y-h,2*w,2*h);ctx.beginPath();ctx.moveTo(x-6,y);ctx.lineTo(x+6,y);ctx.moveTo(x,y-6);ctx.lineTo(x,y+6);ctx.stroke();ctx.shadowBlur=0
+ }
+ if(mode!=='none'){
+ for(let j=0;j<11;j++){
+  const k=j+1;if(!f.valid[0][j]||(mode==='focus'&&!chosen.has(k))||(mode==='face'&&k>8))continue;
+  for(let s of ([3,7,8,10].includes(k)?[0,1]:[0])){
+   if(k===3&&!(f.faceMask[6+2*s]&&f.faceMask[7+2*s]))continue;
+   if(k===7&&!f.faceMask[4+s])continue;
+   rect(k,g.center[s][j],g.half[s][j])
+  }
+ }
+ if(mode==='all'||mode==='focus'){
+ for(let h=0;h<2;h++){
+  if(f.valid[h][11]&&(mode==='all'||chosen.has(14)))rect(14,g.other[h],g.half[0][11]);
+  if(mode==='all'||leading(f,h,true)===13){
+   ctx.setLineDash([9,9]);
+   for(let a of [12-h,14-h])if(f.poseMask[a]&&f.poseMask[a+2]){
+    const u=f.pose[a],v=f.pose[a+2],extend=(p,q)=>p.map((x,z)=>x+20*(x-q[z]));
+    line(extend(u,v),extend(v,u),colors[13]);keys.add(13)
+   }ctx.setLineDash([])
+  }
+ }
+ }
+ }
+ $('keys').innerHTML=Array.from(keys).map(k=>'<span style="border-bottom:4px solid '+colors[k]+'">'+names[k]+'</span>').join('');
+ for(let h=0;h<2;h++){
+  if(!f.hands[h])continue;
+  if($('bones').checked)for(let base of [1,5,9,13,17]){
+   for(let j=base;j<base+4;j++){
+    let a=j===base?0:j-1;
+    if(f.handMask[h][a]&&f.handMask[h][j])line(f.hand[h][a],f.hand[h][j],handColor[h],2)
+   }
+  }
+  for(let p=0;p<2;p++)if(f.pointOK[h][p]){
+   let [x,y]=xy(f.points[h][p]);ctx.beginPath();
+   if(p){ctx.moveTo(x,y-12);ctx.lineTo(x+12,y);ctx.lineTo(x,y+12);ctx.lineTo(x-12,y);ctx.closePath()}
+   else ctx.arc(x,y,10,0,2*Math.PI);
+   ctx.lineWidth=7;ctx.strokeStyle='#132633';ctx.stroke();ctx.lineWidth=4;ctx.strokeStyle=handColor[h];ctx.stroke();
+   if(p){ctx.fillStyle=handColor[h];ctx.fill()}
+  }
+ }
+}
+function sleading(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function play(){if(timer){sleading();return}timer=setInterval(()=>show(idx+1),+$('speed').value);$('play').textContent='暂停'}
+function jump(w,p,i){$('method').value=method='e6';$('zoom').checked=true;$('boxes').value='focus';select(w,p,i-1)}
+function button(parent,text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=fn;$(parent).append(b)}
+words.forEach(w=>button('words',w,()=>select(w,$('person').value)));
+DATA.people.forEach(p=>$('person').add(new Option(p+' 号',p)));
+$('person').onchange=()=>select(word,$('person').value);$('method').onchange=()=>{method=$('method').value;show(idx)};
+$('zoom').onchange=$('bones').onchange=draw;$('boxes').onchange=()=>{if($('boxes').value==='all')$('zoom').checked=false;draw()};
+$('range').oninput=()=>{sleading();show(+$('range').value-1)};$('play').onclick=play;
+$('prev').onclick=()=>{sleading();show(idx-1)};$('next').onclick=()=>{sleading();show(idx+1)};
+$('speed').onchange=()=>{if(timer){sleading();play()}};$('peak').onclick=()=>select(word,seq.person);
+document.onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();sleading();show(idx+(e.key==='ArrowLeft'?-1:1))}if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();play()}};
+for(let [w,p,i,desc] of [['鼻','02',6,'鼻区命中'],['鼻','01',6,'核对指尖'],['头','09',6,'边界'],['口','01',10,'口与下脸'],['口','02',9,'口与脸颊'],['口','09',8,'脸锚点缺失'],['脸','02',10,'耳区']]){
+ button('jump',w+' / '+p+' / '+i+'　'+desc,()=>jump(w,p,i))
+}
+$('meta').textContent='NationalCSL-DP　V2　/　32 段　'+DATA.seqs.reduce((s,x)=>s+x.frames.length,0)+' 帧　/　8 位开发手语者';
+jump('口','01',10)
+</script></html>

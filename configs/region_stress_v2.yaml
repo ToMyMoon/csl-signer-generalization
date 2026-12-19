@@ -1,0 +1,3 @@
+base: configs/region_diagnostics_v2.yaml
+methods: [e6, e7, e8]
+factors: [-1, 0, 1, 2, 4]

@@ -1,0 +1,23 @@
+run_id: sequence_input_audit_20261130
+scope: development_input_and_sampling_diagnostics_only
+feature_dir: data/processed/development_landmarks_20261111
+frame_manifest: data/processed/development_pool_v2_20261111/frames.json
+quality_summary: outputs/development_landmarks_20261111/quality_summary.json
+output_dir: outputs/sequence_input_audit_20261130
+view: front
+expected_signers: [Participant_01, Participant_02, Participant_03]
+expected_classes: 47
+expected_sequences: 141
+expected_frames: 2352
+sampling_candidates: [null, 5, 8, 16, 32]
+batch_size: 16
+coordinate_space: original_image_relative_xyz_separate_hand_pose_z
+numeric_missing_value: 0
+source_missing_value: nan
+point_mask_required: true
+temporal_padding: right_pad_zero_and_false_with_source_index_minus_one
+interpolation: none
+randomness: none_deterministic_diagnostics
+formal_training_sampling: not_selected
+evaluation_split: not_created
+reference_annotations: configs/temporal_review_20261130.yaml

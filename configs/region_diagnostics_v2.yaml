@@ -1,0 +1,11 @@
+source: outputs/m6_final_20261203/v2_development_index.json
+supplement: outputs/development_supplement_20261218/index.json
+output: outputs/region_diagnostics_v2_20261218
+folds: [1, 2, 3, 4]
+seeds: [0, 1, 2]
+epoch: 50
+methods: [e1, e2, e3, e4_g4, e5, e6, e7, e8]
+bins: 3
+neighbors: 10
+per_group: 3
+min_people: 4

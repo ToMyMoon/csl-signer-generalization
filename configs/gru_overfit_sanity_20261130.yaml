@@ -1,0 +1,48 @@
+run_id: gru_overfit_sanity_20261130
+scope: development_overfit_sanity_only
+output_dir: outputs/gru_overfit_sanity_20261130
+dataset:
+  feature_dir: data/processed/development_landmarks_20261111
+  quality_summary: outputs/development_landmarks_20261111/quality_summary.json
+  frame_manifest: data/processed/development_pool_v2_20261111/frames.json
+  labels: data/raw/nationalcsl_dp_v3/53281958_gloss.csv
+  view: front
+  sampling: full
+  selection_rule: first_six_four_digit_class_ids_lexicographic
+  class_ids: ['0000', '0001', '0002', '0185', '0471', '0554']
+  fit_signers: [Participant_01, Participant_02, Participant_03]
+  validation_signers: []
+  test_signers: []
+  expected_samples: 18
+evaluation:
+  kind: resubstitution_on_fitting_examples_not_heldout
+  independent_process_required: true
+model:
+  name: masked_hand_gru
+  hidden_size: 64
+  num_layers: 1
+  pooling: mean_over_real_frames
+  input: hand_image_relative_xyz_and_point_mask
+  dropout: 0.0
+training:
+  device: cpu
+  seed: 42
+  seed_scope: this_sanity_run_only_not_formal_experiment_policy
+  deterministic: true
+  num_threads: 1
+  optimizer: Adam
+  learning_rate: 0.01
+  weight_decay: 0.0
+  batch_policy: full_fitting_set_fixed_order
+  epochs: 500
+  midpoint_epoch: 250
+  gradient_clip_norm: 5.0
+  log_every: 25
+checks:
+  max_final_to_initial_loss_ratio: 0.1
+  minimum_training_top1: 1.0
+  require_finite_gradients: true
+  require_exact_restore_logits: true
+  require_exact_resumed_final_state: true
+formal_baseline_frozen: false
+formal_signer_split_created: false

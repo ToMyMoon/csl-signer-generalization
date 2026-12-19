@@ -1,0 +1,17 @@
+stage: M4
+palm_epsilon: 0.0001
+geometry_epsilon: 0.00000001
+softness: 0.1
+face_bundle: data/processed/protocol_v1_face_landmarks_20261203
+# F indices are zero-based dlib positions. Values are anatomical correspondences in the 478 mesh.
+face_mapping:
+  F27: [168, 6]
+  F29: [5]
+  F66: [14]
+  F8: [152]
+  F3: [132, 58]
+  F13: [288, 361]
+  F40: [153]
+  F41: [144]
+  F46: [373]
+  F47: [380]

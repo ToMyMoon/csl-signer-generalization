@@ -1,0 +1,61 @@
+# Stage 0 protocol record; not a train.py configuration or a frozen benchmark.
+status: development_audit
+dataset:
+  name: NationalCSL-DP
+  version: figshare_v3
+  view: front
+  metadata: data/raw/nationalcsl_dp_v3/article_v3.json
+  labels: data/raw/nationalcsl_dp_v3/53281958_gloss.csv
+development_review:
+  signer_ids: [Participant_01, Participant_02, Participant_03]
+  file_ids: [53410652, 53410649, 53410574]
+  # This batch is for visual triage, not the final vocabulary or region labels.
+  class_ids: ["0471", "0636", "1167", "1314", "1925", "1928", "1931", "2488", "2502", "3504", "3545", "4187"]
+  frames_per_sequence_max: 5
+  all_frames: false
+  audit_dir: data/processed/development_expansion_20261111
+  sample_root: data/processed/development_expansion_20261111/source_frames
+  prior_debug_classes: ["0000", "0001", "0002"]
+  spatial_coverage_status: pending_visual_review
+development_full_sequences:
+  audit_dir: data/processed/development_sequences_20261111
+  sample_root: data/processed/development_sequences_20261111/source_frames
+  output_dir: outputs/development_sequences_20261111
+  all_frames: true
+  scope: same_development_signers_and_candidate_classes_as_review
+  status: imported_verified_coverage_assessment_pending
+development_pool:
+  version: nationalcsl_dp_v3_development_pool_20261111
+  frame_manifest: data/processed/development_pool_20261111/frames.json
+  dataset_record: data/processed/development_pool_20261111/dataset_record.json
+  candidate_classes: 15
+  complete_public_sequences: 45
+  source_frames: 680
+  role: development_only_not_a_frozen_benchmark
+evaluation:
+  split_status: pending_signer_inventory_and_protocol_freeze
+  split_unit: signer_id
+  train_signers: null
+  val_signers: null
+  test_signers: null
+  final_class_ids: null
+  forbid_final_test_signers: [Participant_01, Participant_02, Participant_03]
+representation:
+  pilot_route: hand_landmarks_with_explicit_mask
+  hand_local_normalization: pending_definition_before_training
+  body_relative_normalization: pending_definition_before_comparison
+  region_geometry: pending_definition_after_coverage_review
+  missing_storage: nan_and_boolean_mask
+  imputation: none
+  location_missing_is_neutral: false
+training:
+  baseline_reference: pending_selection
+  model: null
+  seed_policy: pending_freeze
+  temporal_sampling: pending_freeze
+metrics:
+  required: [top1, top5_when_applicable, per_class_accuracy, confusion_matrix, per_signer_accuracy]
+comparisons:
+  prerequisite: reliable_baseline_and_hand_only
+  position_controls: [absolute, body_relative_continuous, fixed_semantic]
+  later_region_ablation: [hard_fixed, smooth_fixed, smooth_learned, smooth_learned_with_symmetry]

@@ -1,0 +1,40 @@
+# Written after viewing full RGB sequences, before computing candidate sampling.
+author: assistant
+date: 2026-11-30
+scope: qualitative_key_phase_diagnostics_not_ground_truth_segmentation
+selection: purposive_development_cases_from_prior_quality_audit
+index_convention: zero_based_inclusive
+notes: Windows identify visible phases only, not the full action or linguistic truth.
+references:
+  - sequence: Participant_01/front/2488
+    label: 鼻
+    windows: [[5, 6]]
+    observation: 手在鼻旁的两个清楚画面，对应原图第6至7帧。
+  - sequence: Participant_03/front/1925
+    label: 你
+    windows: [[3, 4]]
+    observation: 清楚的抬手指向画面，对应第4至5帧。
+  - sequence: Participant_01/front/0554
+    label: 博览会
+    windows: [[7, 9]]
+    observation: 双手抬起并向两侧展开的阶段，边界为粗略观察。
+  - sequence: Participant_02/front/0554
+    label: 博览会
+    windows: [[5, 5], [6, 7]]
+    observation: 双手靠拢的模糊画面及随后展开，分成两个可见阶段。
+  - sequence: Participant_02/front/6049
+    label: 安置
+    windows: [[6, 8], [11, 12]]
+    observation: 胸前手部动作及后续双手动作，未标注全部过渡帧。
+  - sequence: Participant_02/front/5576
+    label: 天涯海角
+    windows: [[5, 7], [9, 10], [12, 13]]
+    observation: 抬手、胸前变化、脸旁动作三个可见阶段。
+  - sequence: Participant_01/front/0001
+    label: 孔雀
+    windows: [[7, 12]]
+    observation: 双手交叠并展开阶段。
+  - sequence: Participant_02/front/2995
+    label: 抛砖引玉
+    windows: [[5, 9], [10, 11], [13, 14], [18, 19]]
+    observation: 多段不同手部动作的粗略窗口，不是词义或动作真值标签。

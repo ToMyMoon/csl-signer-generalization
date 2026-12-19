@@ -1,0 +1,29 @@
+source: outputs/m6_final_20261203/v2_development_index.json
+output: outputs/location_controls_v2
+folds: [1, 2, 3, 4]
+seeds: [0, 1, 2]
+epoch: 50
+workers: 4
+conditions:
+  e6: []
+  fill: [fill]
+  overlap: [overlap]
+  neutral: [neutral]
+  hand: [hand]
+  time: [time]
+  joint: [fill, overlap, neutral, hand, time]
+gap: 3
+sigma_h: 0.30
+neutral_factor: 0.05
+height_h: 1.8
+min_frames: 2
+sanity_steps: 25
+review:
+  鼻: [nose]
+  头: [upper_face, above_head]
+  口: [mouth]
+  脸: [upper_face, eyes, nose, mouth, lower_face, cheeks, ears]
+  耳: [ears]
+  胸: [chest]
+  我: [chest]
+  听力: [ears]

@@ -1,0 +1,8 @@
+stage: M5
+offset_limit_h: 0.75
+axis_scale_limit: 2.0
+lambda_prior: 0.01
+lambda_sym: 0.1
+diagnostics:
+  symmetry: [0.01, 1.0]
+  no_prior: 0.0

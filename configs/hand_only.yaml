@@ -1,0 +1,8 @@
+# Planning template only. Not runnable until Stage 0 decisions are recorded.
+status: pending
+representation: hand_only
+dataset: null
+split_manifest: null
+seed_policy: null
+model: null
+training: null

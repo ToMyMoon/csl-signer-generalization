@@ -1,0 +1,11 @@
+output: outputs/face_frame_review_v2
+diagnostics: outputs/region_diagnostics_v2_20261218
+source: outputs/m6_final_20261203/v2_development_index.json
+seed: 0
+epoch: 50
+folds: [1, 2, 3, 4]
+words:
+  '鼻': [nose]
+  '头': [above_head, upper_face]
+  '口': [mouth]
+  '脸': [upper_face, eyes, nose, mouth, lower_face, cheeks, ears]

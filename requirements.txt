@@ -1,0 +1,5 @@
+# Stage 0 image decoding and contact sheets; verified with Python 3.12.14.
+Pillow==12.3.0
+mediapipe==1.0.1
+numpy==2.5.3
+PyYAML==6.0.3

@@ -1,0 +1,195 @@
+protocol_id: protocol_v1
+participants:
+- Participant_01
+- Participant_02
+- Participant_03
+- Participant_04
+- Participant_05
+- Participant_06
+- Participant_07
+- Participant_08
+- Participant_09
+- Participant_10
+roles:
+  train:
+  - Participant_01
+  - Participant_02
+  - Participant_03
+  - Participant_04
+  - Participant_05
+  - Participant_09
+  val:
+  - Participant_10
+  - Participant_08
+  test:
+  - Participant_07
+  - Participant_06
+role_hash_order:
+- participant: Participant_07
+  sha256: 2943c0704d2957e51f8989f2445b1b3a7dc5cb961a5b19cebec125dd60944b87
+- participant: Participant_06
+  sha256: 34c2e163f4c6c4934bd6113119e81545c13c0a05a05bcadaf35cfe0c7c4a9591
+- participant: Participant_10
+  sha256: 362b6e9c3fa2b427d78fffdea5ec22d8e4c0e0e3124ad624502c7dfd92fa870e
+- participant: Participant_08
+  sha256: 50476164f0e8010d6d471a65c8d59c5e4db0f73a28da10010c6fefa437bf0f6f
+- participant: Participant_05
+  sha256: 8dfedddcc520f2823bc5836906399f827f6611db4970498508ecb5f7ce8d817d
+- participant: Participant_09
+  sha256: 90946befae67ab2bcabd030f8c99782f105011e95367ef07cbc096d73c298894
+- participant: Participant_04
+  sha256: d85060328df5004578d5635dfa34450f3a87372c263c6fa2f884aee1e33adfa3
+cv_hash_order:
+- participant: Participant_05
+  sha256: 2fceaf33f2f80bae1434875a5589a6a2687ec5b2bd50068ee53554ad684d8815
+- participant: Participant_01
+  sha256: 359962a1da29e60bb8f1d57e3eb7a8f93d55001804b5320899773ebe46264403
+- participant: Participant_08
+  sha256: 5d8b6df2c9cec8bee607b5608f7ca61e5b3ee7e32f689d2b91a8310631b1b1d0
+- participant: Participant_03
+  sha256: 87c64ecc8741371742a5f0a9a68322683236f3d4a66e401e49760de5ea0fe6a0
+- participant: Participant_04
+  sha256: e2140b3623523f3d84c322da7424cf40777663d9689c1a95fc594be3d99766d7
+- participant: Participant_09
+  sha256: e9cdfb2a9843da1c66536a43d96c7f8930830e5ffb70b14026febd2bcd7d3342
+- participant: Participant_10
+  sha256: efbeddc3d4ab7b70b5e3995104defc0c3c3e16f8e7c0590a02f67e9ed955653e
+- participant: Participant_02
+  sha256: f635c7b07a856d2acb09d2ca90679b542f885cc8246d9e8209a9f56a5b7c7406
+cv_folds:
+- fold: 1
+  val:
+  - Participant_05
+  - Participant_01
+  train:
+  - Participant_02
+  - Participant_03
+  - Participant_04
+  - Participant_08
+  - Participant_09
+  - Participant_10
+- fold: 2
+  val:
+  - Participant_08
+  - Participant_03
+  train:
+  - Participant_01
+  - Participant_02
+  - Participant_04
+  - Participant_05
+  - Participant_09
+  - Participant_10
+- fold: 3
+  val:
+  - Participant_04
+  - Participant_09
+  train:
+  - Participant_01
+  - Participant_02
+  - Participant_03
+  - Participant_05
+  - Participant_08
+  - Participant_10
+- fold: 4
+  val:
+  - Participant_10
+  - Participant_02
+  train:
+  - Participant_01
+  - Participant_03
+  - Participant_04
+  - Participant_05
+  - Participant_08
+  - Participant_09
+view: front
+role_rule: sha256(UTF8("signer_split_20261130:" + participant_id)), ascending hex
+cv_rule: sha256(UTF8("signer_cv_20261130:" + participant_id)), ascending hex, consecutive
+  pairs
+training_seeds:
+- 0
+- 1
+- 2
+tuning_seed: 0
+data_selection_seed: 20261130
+test_policy:
+  no_images_or_visualizations: true
+  quality_aggregate_only: true
+  no_evaluation_in:
+  - M2
+  - M3
+  - M4
+  - M5
+  final_evaluation: M6 once after configurations freeze
+  changes_after_test_must_be_logged_and_labelled: true
+identity_policy:
+  id_source: Participant archive numbering
+  real_identity_independently_verified: false
+  previously_viewed_signers:
+  - Participant_01
+  - Participant_02
+  - Participant_03
+vocabulary_rule: V1 existing 47; V2 plus first 153 sha256_rank_v1 with seed 20261130;
+  no skipping
+vocabularies:
+  V1:
+    classes: 47
+    path: data/splits/protocol_v1/V1/vocabulary.csv
+    splits:
+      train: data/splits/protocol_v1/V1/train.csv
+      val: data/splits/protocol_v1/V1/val.csv
+      test: data/splits/protocol_v1/V1/test.csv
+    cv_groups: data/splits/protocol_v1/V1/cv_groups.csv
+  V2:
+    classes: 200
+    path: data/splits/protocol_v1/V2/vocabulary.csv
+    splits:
+      train: data/splits/protocol_v1/V2/train.csv
+      val: data/splits/protocol_v1/V2/val.csv
+      test: data/splits/protocol_v1/V2/test.csv
+    cv_groups: data/splits/protocol_v1/V2/cv_groups.csv
+feature_dir: data/processed/protocol_v1_features_20261130
+frame_dir: data/processed/protocol_v1_frames_20261130
+frame_manifest: data/processed/protocol_v1_frames_20261130/frames.json
+plan_dir: data/processed/protocol_v1_plan_20261130
+report_dir: outputs/protocol_v1_20261130
+source_metadata: data/raw/nationalcsl_dp_v3/article_v3.json
+labels: data/raw/nationalcsl_dp_v3/53281958_gloss.csv
+archives:
+  Participant_01:
+    file_id: 53410652
+    inventory: data/processed/nationalcsl_dp_audit/53410652_members.csv
+  Participant_02:
+    file_id: 53410649
+    inventory: data/processed/nationalcsl_dp_audit/53410649_members.csv
+  Participant_03:
+    file_id: 53410574
+    inventory: data/processed/nationalcsl_dp_audit/53410574_members.csv
+  Participant_04:
+    file_id: 53410655
+    inventory: data/processed/signer_inventory_20261111/53410655_members.csv
+  Participant_05:
+    file_id: 53410622
+    inventory: data/processed/signer_inventory_20261111/53410622_members.csv
+  Participant_06:
+    file_id: 53410565
+    inventory: data/processed/signer_inventory_20261111/53410565_members.csv
+  Participant_07:
+    file_id: 53410580
+    inventory: data/processed/signer_inventory_20261111/53410580_members.csv
+  Participant_08:
+    file_id: 53410568
+    inventory: data/processed/signer_inventory_20261111/53410568_members.csv
+  Participant_09:
+    file_id: 53410619
+    inventory: data/processed/signer_inventory_20261111/53410619_members.csv
+  Participant_10:
+    file_id: 53410571
+    inventory: data/processed/signer_inventory_20261111/53410571_members.csv
+historical_frame_manifest: data/processed/development_pool_v2_20261111/frames.json
+historical_features: data/processed/development_landmarks_20261111
+limits:
+  new_frames: 60000
+  new_image_bytes: 1000000000
+  maximum_requested_bytes_per_archive: 95000000
+  aggregate_maximum_requested_bytes: 950000000
+recognition_training_allowed_in_P01: false

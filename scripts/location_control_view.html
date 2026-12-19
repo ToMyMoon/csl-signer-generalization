@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>位置对照 · 64 帧复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1270px;padding:22px;background:#edf3f5;color:#193447;font:15px/1.55 'Microsoft YaHei',sans-serif}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:25px;margin:0}
+small,.muted,footer{color:#4e6977}nav{margin:16px 0}button,select{padding:6px 13px;border-radius:7px;background:white;color:#183947;font:inherit;border:1px solid #c5d8df;cursor:pointer}
+button.on{background:#116b68;color:white}section,aside{padding:18px;background:white;border-radius:13px;border:1px solid #dce8ed;min-width:0}
+main{display:grid;grid-template-columns:310px 1fr;gap:14px}aside img{width:100%;border-radius:7px;margin:10px 0}
+h2{font-size:17px;margin:0 0 8px}table{width:100%;font-size:14px;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{font-weight:normal;color:#4e6977}th,td{padding:10px 5px;border-bottom:1px solid #e3eaed;white-space:nowrap}
+td:first-child{font-weight:600}b{color:#096860}.score{display:block;width:108px;text-align:right;background:linear-gradient(90deg,#bce2dc var(--width),#eef3f5 var(--width));padding-right:5px}
+.badge{color:#994118;background:#fff3dc;padding:8px 10px;border-radius:7px;font-size:14px}.ok{color:#076d62}
+#cases{margin:13px 0}#cases button{margin:3px 2px;font-size:13px}.scroll{overflow-x:auto}footer{font-size:13px}p{margin:8px 0}
+@media(max-width:990px){main{grid-template-columns:1fr}aside img{width:260px;display:block}body{padding:12px}}
+</style>
+<header><h1>位置对照　<span class="muted">64 帧复核</span></h1><small>200 词　/　8 位开发手语者　/　4 折　/　3 个种子</small></header>
+<nav id="words"></nav>
+<main><aside><h2 id="title"></h2><div class="muted" id="sub"></div><img id="photo" alt="选定帧的原始照片"><div id="state" class="badge"></div><p id="zones"></p></aside>
+<section><h2>同一帧的动作手位置与整段预测</h2><div class="scroll"><table><thead><tr><th>改动</th><th>最高权重区</th><th>目标总权重</th><th>整段预测 · 种子 0 / 1 / 2</th><th>总体 Top-1</th></tr></thead><tbody id="body"></tbody></table></div>
+<p class="muted">绿色粗体表示命中。目标区域来自选样时的视觉判断。缺手、全零均计为未命中。整段预测使用两只手全部帧，总体 Top-1 汇总所有 200 个词。</p></section></main>
+<div id="cases">例子　</div>
+<footer>原图选帧时没有叠加模型输出。前四个词在上一轮做过模型诊断，新增四词为耳、胸、我、听力。此处每人每词只取一帧，位置指标仅作局部检查。点击词语、手语者或下方例子进行切换。</footer>
+<script>
+const data=/*data*/;
+const $=id=>document.getElementById(id);
+const zones=['中性空间','头顶上方','上脸','眼','鼻','口','下脸','脸颊','耳','颈','肩','胸','腰','对侧臂','另一手'];
+const labels={e6:'E6 固定区域',fill:'锚点插值',overlap:'重叠重评分',neutral:'降低中性权重',hand:'动作手筛选',time:'动作时段筛选',joint:'五项组合'};
+let person=document.createElement('select'),word;
+function show(w,p){
+ word=w;person.value=p;
+ const s=data.samples.find(x=>x.word===w&&x.signer===p);
+ $('title').textContent='“'+w+'”　·　'+p+' 号　第 '+s.frame+' 帧';
+ $('sub').textContent='动作手　'+(s.slot?'右手槽':'左手槽');
+ $('photo').src='data:image/jpeg;base64,'+s.image;
+ $('zones').textContent='目标区　'+s.target.map(k=>zones[k]).join('、');
+ $('state').textContent=[s.observed?'检测到动作手':'动作手缺失',s.face?'脸部锚点完整':s.filled?'脸部短缺口可插值':'脸部缺失，未插值'].join('　');
+ $('words').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent===w));
+ $('body').replaceChildren();
+ for(const r of data.summary){
+  const row=$('body').insertRow(),{v,pred}=s.conditions[r.method],k=v.indexOf(Math.max(...v)),mass=s.observed?s.target.reduce((a,j)=>a+v[j],0)*100:0;
+  row.insertCell().textContent=labels[r.method];let z=row.insertCell();
+  z.textContent=!s.observed?'缺手':v[k]===0?'全零':zones[k];
+  if(s.observed&&v[k]>0&&s.target.includes(k)){z.style.fontWeight='bold';z.className='ok'}
+  const bar=document.createElement('span');bar.className='score';bar.style.setProperty('--width',mass+'%');bar.textContent=mass.toFixed(1)+'%';row.insertCell().append(bar);
+  const cell=row.insertCell();pred.forEach((t,i)=>{if(i)cell.append(' / ');const v=document.createElement(t===w?'b':'span');v.textContent=t;cell.append(v)});
+  row.insertCell().textContent=(100*r.top1+1e-10).toFixed(2)+'%';
+ }
+}
+function button(id,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$(id).append(b)}
+for(const w of new Set(data.samples.map(s=>s.word)))button('words',w,()=>show(w,person.value));
+for(const p of new Set(data.samples.map(s=>s.signer)))person.add(new Option('手语者 '+p,p));
+person.onchange=()=>show(word,person.value);$('words').append(person);
+for(const [w,p,l] of [['头','09','边界处中性权重过高'],['脸','03','插值恢复上脸信号'],['鼻','01','插值后仍偏向眼'],['口','01','下脸与口竞争'],['听力','05','左手动作']])button('cases',w+' / '+p+'　'+l,()=>show(w,p));
+show('头','09')
+</script></html>

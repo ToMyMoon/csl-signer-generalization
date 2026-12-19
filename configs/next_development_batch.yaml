@@ -1,0 +1,36 @@
+# Rules are recorded before reading new images. This is not a training split.
+run_id: next_development_batch01_20261111
+metadata: data/raw/nationalcsl_dp_v3/article_v3.json
+labels: data/raw/nationalcsl_dp_v3/53281958_gloss.csv
+prior_dataset: data/processed/development_pool_20261111/dataset_record.json
+catalog_dir: data/processed/signer_inventory_20261111/catalog
+archives:
+  Participant_01: {file_id: 53410652, inventory: data/processed/nationalcsl_dp_audit/53410652_members.csv}
+  Participant_02: {file_id: 53410649, inventory: data/processed/nationalcsl_dp_audit/53410649_members.csv}
+  Participant_03: {file_id: 53410574, inventory: data/processed/nationalcsl_dp_audit/53410574_members.csv}
+  Participant_04: {file_id: 53410655, inventory: data/processed/signer_inventory_20261111/53410655_members.csv}
+  Participant_05: {file_id: 53410622, inventory: data/processed/signer_inventory_20261111/53410622_members.csv}
+  Participant_06: {file_id: 53410565, inventory: data/processed/signer_inventory_20261111/53410565_members.csv}
+  Participant_07: {file_id: 53410580, inventory: data/processed/signer_inventory_20261111/53410580_members.csv}
+  Participant_08: {file_id: 53410568, inventory: data/processed/signer_inventory_20261111/53410568_members.csv}
+  Participant_09: {file_id: 53410619, inventory: data/processed/signer_inventory_20261111/53410619_members.csv}
+  Participant_10: {file_id: 53410571, inventory: data/processed/signer_inventory_20261111/53410571_members.csv}
+expected_views: [front, left]
+development_signers: [Participant_01, Participant_02, Participant_03]
+selection:
+  algorithm: sha256_rank_v1
+  data_selection_seed: 20261111
+  eligibility: complete_front_sequences_in_all_catalogued_signers
+  exclude_prior_classes: true
+  max_new_classes: 32
+  max_development_frames: 2000
+  budget_rule: longest_prefix_stop_without_skipping_or_resampling
+  semantic_or_quality_filter: none
+download:
+  audit_dir: data/processed/development_random_batch01_20261111
+  sample_root: data/processed/development_random_batch01_20261111/source_frames
+  all_frames: true
+  scope: development_only
+  output_dir: outputs/development_random_batch01_20261111
+evaluation_split: not_created
+training_seed_policy: unchanged_pending_definition

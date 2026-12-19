@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手部关键点 · 人工检查</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#23313b;background:#f3f5f6;line-height:1.55}*{box-sizing:border-box}body{margin:0}header,main{max-width:1240px;margin:auto;padding:20px}h1{font-size:23px;margin:0 0 8px}p{margin:8px 0}button,select,textarea{font:inherit}button,select{padding:9px 12px;border:1px solid #acb8be;border-radius:7px;background:white;color:#23313b}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}button.primary{background:#145c55;color:white;border-color:#145c55}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #00a18d;outline-offset:2px}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.muted{color:#526570;font-size:14px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px}.panel{background:white;border:1px solid #d7e0e3;border-radius:12px;padding:18px}.twins{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}figcaption{margin-bottom:6px;font-size:14px}img{display:block;width:100%;height:auto;background:#e3e7e9;image-rendering:auto}#mainImages img{cursor:zoom-in}.neighbors{margin-top:18px;display:flex;gap:16px}.neighbors figure{width:150px}.neighbors .empty{height:150px;background:#f0f3f4;display:grid;place-items:center}.field{display:block;margin:14px 0}.field select,textarea{display:block;width:100%;margin-top:5px}textarea{padding:8px;border:1px solid #acb8be;border-radius:7px;min-height:65px}fieldset{border:0;padding:0;margin:14px 0}fieldset label{display:block;margin:6px 0}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin-right:7px}#message{min-height:24px;color:#145c55}progress{width:180px;accent-color:#145c55}#storage{margin-top:8px}.nav{margin-top:18px;justify-content:space-between}details{margin-top:14px;font-size:14px}dialog{border:0;border-radius:12px;max-width:95vw;padding:16px}dialog img{width:min(640px,80vw)}dialog::backdrop{background:#0009}#sampleName{overflow-wrap:anywhere;font-size:15px;margin:0 0 12px}#jump{max-width:120px}@media(max-width:900px){.layout{grid-template-columns:1fr}.neighbors figure{width:130px}header,main{padding:12px}}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1>手部关键点 · 人工检查</h1><p>先看原图，再对照模型连线。<strong>左右以画面中那个人自身为准</strong>；看不清就选“无法判断”，不用猜，也不用画点。</p>
+<div class="bar"><strong id="progressText"></strong><progress id="progress" value="0"></progress><button id="export">导出检查结果</button><button id="import">导入继续检查</button><input id="importFile" type="file" accept=".json" hidden></div>
+<p id="storage" class="muted"></p></header>
+<main><div class="layout"><section class="panel"><h2 id="sampleName"></h2><div id="mainImages" class="twins"><figure><figcaption>当前帧 · 原图（点击放大）</figcaption><img id="original" alt="当前帧原图"></figure><figure><figcaption>当前帧 · 模型检测，A 黄 / B 紫</figcaption><img id="overlay" alt="当前帧手部关键点叠加，检测结果标为 A 和 B"></figure></div><div class="neighbors"><figure><figcaption id="previousLabel">前一帧</figcaption><img id="previous" alt="同一动作的前一帧"><div id="previousEmpty" class="empty" hidden>已是首帧</div></figure><figure><figcaption id="nextLabel">后一帧</figcaption><img id="next" alt="同一动作的后一帧"><div id="nextEmpty" class="empty" hidden>已是末帧</div></figure></div><p class="muted">前后帧只作参考。放大不会增加原图细节；连线是模型预测，不是真值。</p><details><summary>本帧为什么被选中</summary><p id="reason"></p><p>这是针对问题帧的检查集，含对照样本，不能据此估计整个数据集的准确率。</p></details></section>
+<section class="panel"><strong>你的判断</strong><form id="form">
+<label class="field">人物左手的可见情况<select id="left" required></select></label><label class="field">人物右手的可见情况<select id="right" required></select></label>
+<fieldset><legend>看到的问题（可多选）</legend><label><input type="checkbox" name="issues" value="no_obvious_issue">没有明显问题</label><label><input type="checkbox" name="issues" value="missed_visible_hand">手可见，但没有对应关键点</label><label><input type="checkbox" name="issues" value="mislocated_points">关键点明显偏离手或手指</label><label><input type="checkbox" name="issues" value="ambiguous_identity">难以区分检测对应哪只手</label><label><input type="checkbox" name="issues" value="unjudgeable">画面不足以判断定位质量</label></fieldset>
+<label id="aField" class="field">黄色 A 对应<select id="a"></select></label><label id="bField" class="field">紫色 B 对应<select id="b"></select></label>
+<label class="field">备注（可选）<textarea id="notes" maxlength="1000" placeholder="例如：两只手交叠，无法确定 A 对应哪只手"></textarea></label>
+<button type="submit" class="primary" id="saveNext">确认本帧并继续</button></form><p id="message" role="status" aria-live="polite"></p><p class="muted">未确认的填写仅作为草稿。导出时保留“未检查”状态；不会自动修改原图或关键点。</p></section></div>
+<div class="bar nav"><button id="prevCase">上一张</button><label>跳转到 <select id="jump" aria-label="跳转检查图片"></select></label><button id="nextCase">下一张 / 暂时跳过</button></div></main>
+<dialog id="zoom"><button id="closeZoom">关闭放大</button><img id="zoomImage" alt="放大查看当前图像"></dialog>
+<script id="packet" type="application/json">__REVIEW_DATA__</script>
+<script>
+'use strict';
+const packet=JSON.parse(document.getElementById('packet').textContent), cases=packet.cases;
+const $=id=>document.getElementById(id), key='hand-review:'+packet.packet_id;
+const vis={clear:'清楚可见',blurred:'模糊',occluded:'遮挡 / 交叠',out_of_frame:'画面外',unknown:'无法判断'};
+const sides={left:'人物左手',right:'人物右手',unknown:'无法判断',not_a_hand:'不是手 / 明显误检'};
+const issueValues=new Set(['no_obvious_issue','missed_visible_hand','mislocated_points','ambiguous_identity','unjudgeable']);
+let index=0, answers={}, storageOK=true;
+function options(select,values){select.add(new Option('请选择',''));for(const [v,t] of Object.entries(values))select.add(new Option(t,v));}
+options($('left'),vis);options($('right'),vis);options($('a'),sides);options($('b'),sides);
+cases.forEach((c,i)=>$('jump').add(new Option(String(i+1),String(i))));
+function validateAnswer(a,c,requireComplete=false){
+ if(!a || typeof a!=='object' || typeof a.reviewed!=='boolean' || typeof a.notes!=='string' || a.notes.length>1000 || !Array.isArray(a.issues) || a.issues.some(v=>!issueValues.has(v)) || new Set(a.issues).size!==a.issues.length)return false;
+ for(const [k,values] of [['left',vis],['right',vis],['a',sides],['b',sides]])if(typeof a[k]!=='string'||(a[k]!==''&&!Object.hasOwn(values,a[k])))return false;
+ if(c.hands<1&&a.a!=='' || c.hands<2&&a.b!=='')return false;
+ if(a.issues.includes('no_obvious_issue')&&a.issues.length>1)return false;
+ if(requireComplete||a.reviewed){if(!a.left||!a.right||!a.issues.length||(c.hands>0&&!a.a)||(c.hands>1&&!a.b))return false;}
+ return true;
+}
+function empty(){return {left:'',right:'',a:'',b:'',issues:[],notes:'',reviewed:false};}
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){for(const c of cases)if(saved.answers?.[c.id]&&validateAnswer(saved.answers[c.id],c))answers[c.id]=saved.answers[c.id];if(Number.isInteger(saved.index)&&saved.index>=0&&saved.index<cases.length)index=saved.index;}}catch(e){storageOK=false;}
+function persist(){try{localStorage.setItem(key,JSON.stringify({index,answers}));}catch(e){storageOK=false;} $('storage').textContent=storageOK?'进度缓存在当前浏览器。完成或暂停前请导出备份；结果不会自动发送。':'当前浏览器无法保存缓存。离开前务必导出检查结果。';}
+function stats(){const count=cases.filter(c=>answers[c.id]?.reviewed).length;$('progressText').textContent=`已确认 ${count} / ${cases.length} 张`;$('progress').max=cases.length;$('progress').value=count;}
+function collect(reviewed=false){const c=cases[index];return {left:$('left').value,right:$('right').value,a:c.hands>0?$('a').value:'',b:c.hands>1?$('b').value:'',issues:[...document.querySelectorAll('[name=issues]:checked')].map(e=>e.value),notes:$('notes').value,reviewed,updated_at:new Date().toISOString()};}
+function draft(){answers[cases[index].id]=collect(false);persist();stats();$('message').textContent='草稿已更新，尚未确认。';}
+function render(){const c=cases[index],a=answers[c.id]||empty();$('sampleName').textContent=`${index+1} / ${cases.length} · ${c.member}（${c.frame}/${c.total_frames}）`;$('original').src=packet.images[c.image];$('overlay').src=packet.images[c.overlay];
+ ['previous','next'].forEach((name,i)=>{const n=c.neighbors[i];$(name).hidden=!n;$(name+'Empty').hidden=!!n;if(n){$(name).src=packet.images[n.image];$(name+'Label').textContent=(i?'后一帧':'前一帧')+` · 第 ${n.frame} 帧`;}else $(name+'Label').textContent=i?'后一帧':'前一帧';});
+ for(const id of ['left','right','a','b','notes'])$(id).value=a[id];document.querySelectorAll('[name=issues]').forEach(e=>e.checked=a.issues.includes(e.value));$('aField').hidden=c.hands<1;$('bField').hidden=c.hands<2;$('a').required=c.hands>0;$('b').required=c.hands>1;
+ $('reason').textContent=({ambiguous:'自动匹配出现左右歧义。',zero_hand:'模型没有检测到手。',single_hand:'模型只检测到一只手，可能有漏检，也可能是不可见。',control:'模型检测到两只手且匹配成功，仅作对照，不保证预测正确。'})[c.reason];
+ $('jump').value=String(index);$('prevCase').disabled=index===0;$('nextCase').disabled=index===cases.length-1;$('saveNext').textContent=index===cases.length-1?'确认本帧':'确认本帧并继续';$('message').textContent=a.reviewed?'本帧已确认，可修改。':'';stats();}
+$('form').addEventListener('input',e=>{if(e.target.name==='issues'&&e.target.checked){if(e.target.value==='no_obvious_issue')document.querySelectorAll('[name=issues]').forEach(el=>{if(el!==e.target)el.checked=false;});else document.querySelector('[value=no_obvious_issue]').checked=false;}draft();});
+$('form').onsubmit=e=>{e.preventDefault();const a=collect(true);if(!validateAnswer(a,cases[index],true)){$('message').textContent='请完成可见情况、问题类型和已检出手的对应关系；看不清可选无法判断。';return;}answers[cases[index].id]=a;if(index<cases.length-1)index++;persist();render();if(cases.every(c=>answers[c.id]?.reviewed))$('message').textContent='全部检查完成，请点击“导出检查结果”。';};
+$('prevCase').onclick=()=>{if(index>0){index--;persist();render();}};$('nextCase').onclick=()=>{if(index<cases.length-1){index++;persist();render();}};$('jump').onchange=()=>{index=Number($('jump').value);persist();render();};
+$('export').onclick=()=>{const payload={schema_version:1,packet_id:packet.packet_id,source_run:packet.source_run,exported_at:new Date().toISOString(),annotations:cases.map(c=>({id:c.id,row:c.row,member:c.member,source_sha256:c.source_sha256,answer:answers[c.id]||empty()}))};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='hand-review-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('message').textContent='已请求导出文件，请确认浏览器下载完成。';};
+$('import').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>2000000)throw Error('文件过大');const data=JSON.parse(await file.text());if(data.schema_version!==1||data.packet_id!==packet.packet_id||!Array.isArray(data.annotations)||data.annotations.length!==cases.length)throw Error('不是本检查包的结果');const incoming={};for(const item of data.annotations){const c=cases.find(v=>v.id===item.id);if(!c||incoming[item.id]||item.source_sha256!==c.source_sha256||item.member!==c.member||item.row!==c.row||!validateAnswer(item.answer,c))throw Error('检查记录不完整或格式有误');incoming[item.id]=item.answer;}if(Object.keys(answers).length&&!confirm('导入将替换当前缓存的填写，是否继续？'))return;answers=incoming;index=Math.max(0,cases.findIndex(c=>!answers[c.id].reviewed));persist();render();$('message').textContent='已导入，可继续检查。';}catch(error){$('message').textContent='导入失败：'+error.message;}finally{e.target.value='';}};
+for(const id of ['original','overlay'])$(id).onclick=()=>{$('zoomImage').src=$(id).src;$('zoom').showModal();};$('closeZoom').onclick=()=>$('zoom').close();
+render();persist();
+</script></body></html>

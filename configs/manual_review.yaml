@@ -1,0 +1,5 @@
+source_dir: data/processed/sequence_audit_20260927
+output_dir: outputs/manual_review_20260927
+single_hand_per_signer: 2
+control_per_signer: 2
+selection: all_ambiguous_and_zero_hand_then_evenly_spaced_per_signer

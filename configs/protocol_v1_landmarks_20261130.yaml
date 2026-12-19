@@ -1,0 +1,26 @@
+run_id: protocol_v1_features_20261130
+protocol_path: configs/protocol_v1.yaml
+protocol_sha256: 4232abcee2422356ef778f1547602c8a193f7bbd1e1f1d8488176f473ba45fe7
+seed: 42
+manifest_glob: data/processed/protocol_v1_frames_20261130/frames.json
+output_dir: data/processed/protocol_v1_features_20261130
+figure_dir: outputs/figures/protocol_v1_features_20261130
+prior_output_dir: data/processed/development_landmarks_20261111
+model_dir: outputs/checkpoints/mediapipe
+hand_model_url: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+pose_model_url: https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task
+num_hands: 2
+min_detection_confidence: 0.5
+min_presence_confidence: 0.5
+pose_visibility_threshold: 0.5
+pose_presence_threshold: 0.5
+max_wrist_distance: 0.75
+assignment_margin: 0.15
+save_visualizations: false
+sequence_visualizations: false
+progress_every: 500
+expected_signers: [Participant_01, Participant_02, Participant_03, Participant_04, Participant_05, Participant_06, Participant_07, Participant_08, Participant_09, Participant_10]
+expected_classes: 200
+expected_sequences: 2000
+expected_frames: 32812
+view: front

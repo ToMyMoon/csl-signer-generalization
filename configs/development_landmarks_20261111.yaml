@@ -1,0 +1,30 @@
+run_id: development_landmarks_20261111
+seed: 42
+manifest_glob: data/processed/development_pool_v2_20261111/frames.json
+output_dir: data/processed/development_landmarks_20261111
+figure_dir: outputs/figures/development_landmarks_20261111
+model_dir: outputs/checkpoints/mediapipe
+hand_model_url: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+pose_model_url: https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task
+num_hands: 2
+min_detection_confidence: 0.5
+min_presence_confidence: 0.5
+pose_visibility_threshold: 0.5
+pose_presence_threshold: 0.5
+max_wrist_distance: 0.75
+assignment_margin: 0.15
+# Fresh full-pool extraction gives a uniform timing denominator; no cached timings.
+save_visualizations: false
+sequence_visualizations: false
+progress_every: 100
+expected_signers: [Participant_01, Participant_02, Participant_03]
+expected_classes: 47
+expected_sequences: 141
+expected_frames: 2352
+view: front
+prior_output_dir: data/processed/sequence_audit_20260927
+quality_report_dir: outputs/development_landmarks_20261111
+labels: data/raw/nationalcsl_dp_v3/53281958_gloss.csv
+# Triage thresholds only; do not filter vocabulary or claim detector error.
+diagnostic_jump_threshold_image_units: 0.25
+review_cases_per_category: 5

@@ -1,0 +1,55 @@
+stage: M2
+frozen: false
+dataset:
+  protocol: configs/protocol_v1.yaml
+  vocabulary: V1
+  sampling: full
+representation:
+  name: e0_hand_image_xyz
+model:
+  name: sequence_gru
+  hidden_size: 64
+  num_layers: 1
+  bidirectional: false
+  dropout: 0.0
+  pooling: mean_over_real_frames
+training:
+  device: cpu
+  seed: 0
+  deterministic: true
+  num_threads: 1
+  optimizer: AdamW
+  learning_rate: 0.003
+  weight_decay: 0.01
+  batch_size: 32
+  epochs: 50
+  gradient_clip_norm: 5.0
+  checkpoint_selection: highest_val_top1_then_earliest_epoch
+  shuffle_training_labels: false
+augmentation:
+  enabled: false
+  scale_jitter: 0.05
+  translation: 0.025
+  rotation_degrees: 5.0
+  speed_jitter: 0.1
+  frame_drop_probability: 0.05
+search:
+  seed: 0
+  final_seeds: [0, 1, 2]
+  tie_margin: 0.01
+  leakage_alpha: 0.05
+  leakage_permutations: 20000
+  candidates:
+  - name: h64
+    model: {}
+  - name: h128
+    model: {hidden_size: 128}
+  - name: h64_l2
+    model: {num_layers: 2}
+  - name: h64_bi
+    model: {bidirectional: true}
+  - name: h64_dropout
+    model: {dropout: 0.3}
+  - name: h64_aug
+    model: {}
+    augmentation: {enabled: true}
