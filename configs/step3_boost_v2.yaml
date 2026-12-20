@@ -1,0 +1,68 @@
+stage_name: step3_boost
+temporal_study: outputs/temporal_regions_study_v2
+output: outputs/team_runs/step3_boost_v2
+seeds: [0, 1, 2]
+folds: [1, 2, 3, 4]
+epoch: 50
+batch_size: 32
+workers: 3
+sanity_steps: 15
+conditions:
+  s7_motion_stdgru_e8:
+    features: enriched_motion
+    region: e8_learn
+    lambda_sym: 0.1
+    hidden_size: 64
+    num_layers: 2
+    bidirectional: false
+    dropout: 0.0
+    input_proj_dim: null
+    pooling: mean_over_real_frames
+    cosine_lr: false
+    label_smoothing: 0.0
+  s7_full_noregion:
+    features: enriched_motion
+    region: none
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_full_e6:
+    features: enriched_motion
+    region: e6_fixed
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_full_e7:
+    features: enriched_motion
+    region: e7_learn
+    lambda_sym: 0.0
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_full_e8:
+    features: enriched_motion
+    region: e8_learn
+    lambda_sym: 0.1
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05

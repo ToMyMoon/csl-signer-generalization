@@ -1,0 +1,14 @@
+temporal_study: outputs/temporal_regions_study_v2
+output: outputs/team_runs/step1_mechanism_v2
+seeds: [0, 1, 2]
+folds: [1, 2, 3, 4]
+conditions:
+  - shape_zero30
+  - boundary_const30
+  - e7_neutral_fill
+  - e7_full_flag
+  - e8_sym001_height
+  - e7_height_winpool
+epoch: 50
+workers: 4
+sanity_steps: 15
