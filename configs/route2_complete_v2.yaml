@@ -1,0 +1,150 @@
+stage_name: route2_complete
+temporal_study: outputs/temporal_regions_study_v2
+output: outputs/route2_complete_v2
+seeds:
+- 0
+- 1
+- 2
+folds:
+- 1
+- 2
+- 3
+- 4
+epoch: 50
+batch_size: 32
+workers: 8
+sanity_steps: 15
+conditions:
+  s7_motion_stdgru_e8:
+    features: enriched_motion
+    region: e8_learn
+    lambda_sym: 0.1
+    hidden_size: 64
+    num_layers: 2
+    bidirectional: false
+    dropout: 0.0
+    input_proj_dim: null
+    pooling: mean_over_real_frames
+    cosine_lr: false
+    label_smoothing: 0.0
+  s7_full_noregion:
+    features: enriched_motion
+    region: none
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_full_e6:
+    features: enriched_motion
+    region: e6_fixed
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_full_e7:
+    features: enriched_motion
+    region: e7_learn
+    lambda_sym: 0.0
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_full_e8:
+    features: enriched_motion
+    region: e8_learn
+    lambda_sym: 0.1
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_base_e6:
+    features: baseline_198
+    region: e6_fixed
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_base_e7:
+    features: baseline_198
+    region: e7_learn
+    lambda_sym: 0.0
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_base_e8:
+    features: baseline_198
+    region: e8_learn
+    lambda_sym: 0.1
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_full_e3:
+    features: enriched_motion
+    region: e3_body
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+  s7_full_e4_g4:
+    position_dim: 34
+    features: enriched_motion
+    region: e4_grid
+    hidden_size: 96
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.15
+    input_proj_dim: 128
+    pooling: attn_plus_max
+    cosine_lr: true
+    label_smoothing: 0.05
+positions:
+  e3:
+    name: e3_shape_body_pos
+    palm_epsilon: 0.0001
+    shoulder_epsilon: 0.0001
+    pad_to: 30
+  e4_g4:
+    name: e4_shape_grid_pos
+    bins: 4
+    palm_epsilon: 0.0001
+    shoulder_epsilon: 0.0001
+    x_range:
+    - -2.0
+    - 2.0
+    y_range:
+    - -2.5
+    - 2.5

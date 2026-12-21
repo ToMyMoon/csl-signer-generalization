@@ -2,10 +2,13 @@
 
 [回到首页](../README.md) · [按问题阅读完整历史](research_history.md) · [直接核算表格](../experiments/README.md)
 
-文件按研究用途索引，保留历次报告的原文件名和引用。旧文档描述当时的进展，当前状态以 2026-12-19 汇总为准。
+文件按研究用途索引，保留历次报告的原文件名和引用。旧文档描述当时的进展，最新研究记录更新至 2026-12-21。写报告时，跨人独立测试引用 M6，后续识别与身份诊断引用开发集结果。
 
 | 想了解什么 | 推荐阅读 |
 | --- | --- |
+| 先读本轮研究设计 | [路线二决策过程](research_history.md#路线二) · [研究计划](research_plan.md) · [按日实验日志](experiment_log.md) |
+| 从六成到七成，提升来自哪里 | [修正后的 120 组对照](route2_complete_results.md) · [180 组首轮历史记录](route2_experiments_report.md) |
+| 识别器还能辨认手语者吗 | [跨词探针、共同有效帧、几何干预与候选词](route2_identity_results.md) · [数据表及验证](../experiments/README.md) |
 | 为什么选题、开题时有哪些假设 | [研究概述](手语识别项目研究概述.md) · [专题综述](literature_review.md) · [文献核验范围](literature_notes.md) |
 | 我们与已有方法有什么区别 | [相邻方法对照](learnable_region_related_work.md) · [Gruber 公开实现](gruber_location_code_reading.md) · [表示公式](representation_design.md) |
 | 哪些早期尝试失败了 | [数据](data_audit.md) · [关键点](landmark_audit.md) · [序列](sequence_audit.md) · [人工核验](manual_review.md) · [阈值](threshold_ablation_20260929.md) · [裁剪](crop_ablation_20260930.md) |

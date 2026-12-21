@@ -1,0 +1,57 @@
+stage_name: step2_attention
+temporal_study: outputs/temporal_regions_study_v2
+output: outputs/team_runs/step2_attention_v2
+seeds: [0, 1, 2]
+folds: [1, 2, 3, 4]
+epoch: 50
+batch_size: 32
+workers: 3
+sanity_steps: 15
+conditions:
+  e6_attn:
+    features: baseline_198
+    region: e6_fixed
+    hidden_size: 64
+    num_layers: 2
+    bidirectional: false
+    dropout: 0.0
+    input_proj_dim: null
+    pooling: attention
+    cosine_lr: false
+    label_smoothing: 0.0
+  e7_attn:
+    features: baseline_198
+    region: e7_learn
+    lambda_sym: 0.0
+    hidden_size: 64
+    num_layers: 2
+    bidirectional: false
+    dropout: 0.0
+    input_proj_dim: null
+    pooling: attention
+    cosine_lr: false
+    label_smoothing: 0.0
+  e8_sym001_attn:
+    features: baseline_198
+    region: e8_learn
+    lambda_sym: 0.01
+    hidden_size: 64
+    num_layers: 2
+    bidirectional: false
+    dropout: 0.0
+    input_proj_dim: null
+    pooling: attention
+    cosine_lr: false
+    label_smoothing: 0.0
+  e8_attn:
+    features: baseline_198
+    region: e8_learn
+    lambda_sym: 0.1
+    hidden_size: 64
+    num_layers: 2
+    bidirectional: false
+    dropout: 0.0
+    input_proj_dim: null
+    pooling: attention
+    cosine_lr: false
+    label_smoothing: 0.0

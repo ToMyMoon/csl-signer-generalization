@@ -1,0 +1,14 @@
+source: outputs/route2_complete_v2
+output: outputs/route2_identity_v2
+reference: configs/supplement_v2.yaml
+pairs: outputs/region_diagnostics_v2_20261218/analysis/candidates.csv
+extra_word_seeds: [20261219, 20261220, 20261221, 20261222]
+rbf_ridge: 0.01
+permutations: 199
+time_bins: 3
+sensitive_count: 50
+geometry:
+  proportion_points: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  controls: [align, reverse]
+  min_shoulder: 0.0001
+principal: [s7_full_e6, s7_full_e7, s7_full_e8]

@@ -1,9 +1,11 @@
 # 脚本导航
 
-从仓库根目录运行。仅持有仓库时先用 `python scripts/verify_shared_results.py`，核对已发布的划分和结果。以下其余程序需要对应的本地输入和配置。
+从仓库根目录运行。仅持有仓库时先用 `python scripts/verify_route2_complete.py` 核算最新结果。`verify_route2_results.py` 复核队友原版，`verify_shared_results.py` 复核早期 M6 与时间实验。以下训练和诊断另需本地输入。
 
 | 任务 | 入口与参考 |
 | --- | --- |
+| 修正运动掩码后的 120 组对照 | `run_route2_complete.py`、`summarize_route2_complete.py`、`plot_route2_complete.py`，见[复训条件](../docs/route2_complete_results.md) |
+| 跨词辨人、共同有效帧与几何干预 | `run_route2_identity.py`、`summarize_route2_identity.py`、`check_route2_identity_masks.py`、`check_route2_torso.py`、`plot_route2_identity.py`，见[诊断报告](../docs/route2_identity_results.md) |
 | 目录、抽帧与人员协议 | `inspect_public_data.py`、`prepare_protocol_v1.py`、`run_protocol_download.py`、`finalize_protocol_frames.py`、`finalize_protocol_splits.py`，见 [M1 报告](../docs/handoff/reports/P01b_completion_report.md) |
 | 关键点与质量 | `extract_landmarks.py`、`analyze_sequences.py`、`extract_region_face_landmarks.py`、`protocol_landmark_quality.py` |
 | 开发训练与评价 | `train.py`、`cross_validate.py`、`evaluate.py`，见 [P02](../docs/handoff/reports/P02_report.md) |
