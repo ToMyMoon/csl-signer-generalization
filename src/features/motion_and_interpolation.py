@@ -150,13 +150,13 @@ def build_non_region_motion_features(
     vel = torch.zeros_like(rel_c)
     v_ok = torch.zeros_like(r_ok)
     v_ok[:, 1:] = r_ok[:, 1:] & r_ok[:, :-1]
-    vel[:, 1:] = torch.where(v_ok[:, 1:, None], (rel_c[:, 1:] - rel_c[:, :-1]).clamp(-2.0, 2.0), 0.0)
+    vel[:, 1:] = torch.where(v_ok[:, 1:, :, None], (rel_c[:, 1:] - rel_c[:, :-1]).clamp(-2.0, 2.0), 0.0)
     speed = torch.linalg.vector_norm(vel, dim=-1)  # [N, T, 2]
 
     acc = torch.zeros_like(rel_c)
     a_ok = torch.zeros_like(r_ok)
     a_ok[:, 1:] = v_ok[:, 1:] & v_ok[:, :-1]
-    acc[:, 1:] = torch.where(a_ok[:, 1:, None], (vel[:, 1:] - vel[:, :-1]).clamp(-2.0, 2.0), 0.0)
+    acc[:, 1:] = torch.where(a_ok[:, 1:, :, None], (vel[:, 1:] - vel[:, :-1]).clamp(-2.0, 2.0), 0.0)
 
     whole_motion = torch.cat(
         (vel.flatten(2), speed, v_ok.to(vel.dtype), acc.flatten(2)), dim=-1

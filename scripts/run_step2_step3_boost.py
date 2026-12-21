@@ -25,6 +25,7 @@ from src.features.fast_region_cache import FastRegionCache
 from src.features.gruber_regions import GruberRegionEncoder
 from src.features.learnable_regions import LearnableRegionEncoder
 from src.features.motion_and_interpolation import build_non_region_motion_features
+from src.features.representations import position_representation
 from src.models.temporal_attention_gru import AttentionSequenceGRU
 from src.training.sanity import metrics
 
@@ -34,7 +35,7 @@ WORKER_ENV = {}
 class EnrichedStudyEnv:
     """Per-worker in-RAM cache for baseline_198 and enriched_motion features + FastRegionCache."""
 
-    def __init__(self, study_root: Path, need_enriched: bool):
+    def __init__(self, study_root: Path, need_enriched: bool, positions=None):
         self.study = Study(study_root)
         self.meta = self.study.meta
         self.classes = self.meta["classes"]
@@ -60,6 +61,17 @@ class EnrichedStudyEnv:
                 self.study.raw, palm_epsilon=1e-4, shoulder_epsilon=1e-4, use_interpolation=True, max_gap=3
             )
             self.enriched_non_region = non_reg  # [1600, T, 328]
+            if positions:
+                self.position_inputs = {}
+                for key, mode in (("e3", "e3_body"), ("e4_g4", "e4_grid")):
+                    rep = position_representation(positions[key])
+                    values = rep.transform(interp_raw)
+                    torch.testing.assert_close(values[..., :168], non_reg[..., :168])
+                    pos = values[..., 168:]
+                    width = positions[key].get("pad_to", pos.size(-1))
+                    if width < pos.size(-1):
+                        raise ValueError("Cannot discard position channels")
+                    self.position_inputs[mode] = F.pad(pos, (0, width-pos.size(-1))).contiguous()
             self.interp_region_cache = FastRegionCache(interp_raw, ref_enc)
             with torch.no_grad():
                 all_ids = torch.arange(len(self.time_mask))
@@ -100,7 +112,7 @@ def build_condition_model(spec: dict, num_classes: int, seed: int) -> CombinedMo
     reg_mode = spec["region"]
 
     base_dim = 168 if feat_mode == "baseline_198" else 328
-    reg_dim = 0 if reg_mode == "none" else 30
+    reg_dim = spec.get("position_dim", 0 if reg_mode == "none" else 30)
     in_dim = base_dim + reg_dim
 
     encoder = None
@@ -150,6 +162,8 @@ def assemble_input(env: EnrichedStudyEnv, model: CombinedModel, spec: dict, ids:
     reg_mode = spec["region"]
     if reg_mode == "none":
         x = non_reg
+    elif reg_mode in ("e3_body", "e4_grid"):
+        x = torch.cat((non_reg, env.position_inputs[reg_mode][idx, :end]), dim=-1)
     elif reg_mode == "e6_fixed":
         x = torch.cat((non_reg, fixed_reg), dim=-1)
     elif reg_mode in ("e7_learn", "e8_learn"):
@@ -189,26 +203,30 @@ def job_key(cond: str, seed: int, fold: int) -> str:
     return f"{cond}_s{seed}_f{fold}"
 
 
-def run_single(config_path: Path, job: tuple, mode: str) -> str:
+def run_single(config_path: Path, job: tuple, mode: str, *, shared=None, destination=None) -> str:
     t0 = time.perf_counter()
     plan = read_config(config_path)
     study_root = ROOT / plan["temporal_study"]
     need_enriched = any(c["features"] == "enriched_motion" for c in plan["conditions"].values())
-    cache_id = (str(study_root), need_enriched)
-    if cache_id not in WORKER_ENV:
-        WORKER_ENV[cache_id] = EnrichedStudyEnv(study_root, need_enriched=need_enriched)
-    env = WORKER_ENV[cache_id]
+    if shared is None:
+        cache_id = (str(config_path), str(study_root), need_enriched)
+        if cache_id not in WORKER_ENV:
+            WORKER_ENV[cache_id] = EnrichedStudyEnv(study_root, need_enriched, plan.get("positions"))
+        shared = WORKER_ENV[cache_id]
+    env = shared
 
     cond, seed, fold = job
     spec = plan["conditions"][cond]
     smoke = mode == "smoke"
     out_root = output_path(plan["output"])
-    folder = out_root / ("sanity" if smoke else job_key(cond, seed, fold))
+    folder = destination or out_root / ("sanity" if smoke else job_key(cond, seed, fold))
     result_path = folder / "result.json"
     if result_path.exists() and not smoke:
         return f"existing {folder.name}"
 
-    if folder.exists():
+    if destination is not None:
+        folder.mkdir(parents=True, exist_ok=False)
+    elif folder.exists():
         for f in folder.iterdir():
             f.unlink()
     else:
@@ -269,6 +287,10 @@ def run_single(config_path: Path, job: tuple, mode: str) -> str:
             correct += int((logits.detach().argmax(1) == y).sum())
         if scheduler is not None:
             scheduler.step()
+        if destination is not None and (ep == 1 or ep % 5 == 0):
+            with (folder / "epochs.csv").open("a",encoding="utf8") as stream:
+                print(ep, tot_loss/len(order), correct/len(order), max_gn,
+                      time.perf_counter()-t0, sep=",", file=stream)
         if ep == 1 or ep % 10 == 0 or ep == epochs:
             v_ce, v_acc, v_scores, s_mass, s_ratio = evaluate_model(env, model, spec, val_ids, bs)
             history.append(dict(
@@ -310,6 +332,10 @@ def run_single(config_path: Path, job: tuple, mode: str) -> str:
     elapsed = time.perf_counter() - t0
     rep.update(
         scope="Development only",
+        parameters=sum(p.numel() for p in model.parameters()),
+        validation_ids=sample_ids,
+        train_signers=sorted(train_signers),
+        validation_signers=sorted(val_signers),
         job=list(job),
         condition=cond,
         ce=r_ce,
